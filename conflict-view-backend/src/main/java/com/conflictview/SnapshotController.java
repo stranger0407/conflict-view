@@ -20,7 +20,7 @@ class SnapshotController {
     @GetMapping("/api/v1/snapshot")
     ResponseEntity<Monitor.Snapshot> getSnapshot() {
         var snapshot = monitor.snapshot();
-        var revision = snapshot.catalog().asOf() + "-" +
+        var revision = "guides-v1-" + snapshot.catalog().asOf() + "-" +
                 (snapshot.checkedAt() == null ? "initial" : snapshot.checkedAt().toEpochMilli());
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(Duration.ofSeconds(10)).mustRevalidate())
@@ -30,6 +30,13 @@ class SnapshotController {
     @GetMapping("/api/v1/refugees")
     ResponseEntity<DailySeries.Snapshot<WorldBankReader.Observation>> getRefugees() {
         var data = annual.refugees.snapshot();
+        var ttl = data.lastSuccess() == null ? Duration.ZERO : Duration.ofMinutes(15);
+        return ResponseEntity.ok().cacheControl(CacheControl.maxAge(ttl)).body(data);
+    }
+
+    @GetMapping("/api/v1/displacement")
+    ResponseEntity<DailySeries.Snapshot<WorldBankReader.Count>> getDisplacement() {
+        var data = annual.displaced.snapshot();
         var ttl = data.lastSuccess() == null ? Duration.ZERO : Duration.ofMinutes(15);
         return ResponseEntity.ok().cacheControl(CacheControl.maxAge(ttl)).body(data);
     }

@@ -7,6 +7,8 @@ test('case detail, saved filter and refresh survive navigation', async ({ page }
   await expect(page.getByRole('dialog')).toContainText('Sudan Civil War')
   await page.getByRole('button', { name: 'Save case' }).click()
   await page.keyboard.press('Escape')
+  await expect(page).toHaveURL('/')
+  await expect(page.getByRole('dialog')).not.toBeVisible()
   await page.reload()
   await page.getByRole('button', { name: 'Show saved only' }).click()
   await expect(page.locator('.entry')).toHaveCount(1)
@@ -114,4 +116,33 @@ test('research compares the same year and preserves gaps, zeroes and small rates
     await page.setViewportSize({ width, height: 900 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
   }
+})
+
+test('a guide can be shared, navigated and read offline', async ({ page }, info) => {
+  await page.route('**/api/v1/snapshot', (route) => route.abort())
+  await page.goto('/#/conflict/sudan')
+  const guide = page.getByRole('dialog')
+  await expect(guide.getByRole('heading', { name: 'Sudan Civil War' })).toBeVisible()
+  await expect(guide.getByText('Rapid Support Forces (RSF)', { exact: true })).toBeVisible()
+  for (const width of [1440, 820, 390, 320]) {
+    await page.setViewportSize({ width, height: 920 })
+    await page.evaluate(() => document.fonts.ready)
+    await guide.getByRole('button', { name: 'Overview', exact: true }).click()
+    expect(await guide.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+    await page.screenshot({ path: info.outputPath('guide-' + width + '.png') })
+    for (const name of ['Parties', 'Timeline', 'Data', 'News', 'Sources']) {
+      await guide.getByRole('button', { name, exact: true }).click()
+      await expect(guide.locator('[data-part="' + name + '"]')).toBeInViewport()
+    }
+  }
+  await expect(guide.locator('.case-sources a')).toHaveCount(2)
+  await guide.getByRole('button', { name: 'Close case' }).click()
+  await expect(guide).not.toBeVisible()
+  await page.getByLabel('Search conflicts').fill('M23')
+  await page.getByRole('button', { name: 'Open DRC Eastern Conflict' }).click()
+  await expect(page).toHaveURL(/#\/conflict\/dr-congo$/)
+  await page.goBack()
+  await expect(guide).not.toBeVisible()
+  await page.goForward()
+  await expect(guide).toBeVisible()
 })

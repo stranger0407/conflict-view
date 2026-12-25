@@ -1,3 +1,4 @@
+import { Guide, useGuide } from './Guide'
 import { useState } from 'react'
 import {
   Activity,
@@ -15,8 +16,8 @@ import {
   Search,
   SlidersHorizontal,
 } from 'lucide-react'
-import { date, filterCases, initialFilters, label, levels, reportsFor, type Conflict } from './model'
-import { Analytics, Details, Reports } from './Reporting'
+import { date, filterCases, initialFilters, label, levels, reportsFor } from './model'
+import { Analytics, Reports } from './Reporting'
 import { WorldMap } from './WorldMap'
 import { useMonitor } from './useMonitor'
 
@@ -41,7 +42,8 @@ export default function App() {
   const [page, setPage] = useState<(typeof pages)[number]['name']>('Overview')
   const [filters, setFilters] = useState(initialFilters)
   const [saved, setSaved] = useState(readSaved)
-  const [selected, select] = useState<Conflict>()
+  const { selected, select } = useGuide(catalog.cases)
+  const caseReports = selected ? reportsFor(reports, [selected]) : []
   const [focus, setFocus] = useState<string>()
   const [source, setSource] = useState('')
   const regions = [...new Set(catalog.cases.map((c) => c.region))].sort()
@@ -198,7 +200,7 @@ export default function App() {
             <Search size={16} />
             <input
               type="search"
-              placeholder="Search conflicts or regions"
+              placeholder="Search places, parties or years"
               value={filters.query}
               onChange={(e) => setFilters({ ...filters, query: e.target.value })}
             />
@@ -232,7 +234,7 @@ export default function App() {
             <div className="panel index">
               <div className="row panel-heading">
                 <h2>
-                  Conflict index <span>{cases.length}</span>
+                  Conflict guides <span>{cases.length}</span>
                 </h2>
                 <span className="caption">By severity</span>
               </div>
@@ -241,7 +243,7 @@ export default function App() {
                 <input
                   aria-label="Search conflicts"
                   type="search"
-                  placeholder="Search conflicts or regions"
+                  placeholder="Search places, parties or years"
                   value={filters.query}
                   onChange={(e) => setFilters({ ...filters, query: e.target.value })}
                 />
@@ -322,9 +324,9 @@ export default function App() {
           <details>
             <summary>Data sources & methodology</summary>
             <p>
-              Map positions, severity and profiles are reference data from the ConflictView catalog dated{' '}
-              {date(catalog.asOf)}. They are not current assessments. Boundaries are illustrative. Map
-              data from Natural Earth via World Atlas.
+              Map positions and severity ratings come from the ConflictView catalog dated{' '}
+              {date(catalog.asOf)}. Guides are edited separately. Boundaries are illustrative. Map data
+              from Natural Earth via World Atlas.
             </p>
             <p>
               Every 15 minutes the service checks public RSS feeds from BBC News, Al Jazeera, UN News and
@@ -333,9 +335,9 @@ export default function App() {
               story for context.
             </p>
             <p>
-              Case details show annual refugee totals by origin from UNHCR via the World Bank. The
-              service checks these once a day. Counts include all causes and cannot be attributed to a
-              specific conflict.
+              Guides show annual refugee and internal displacement figures from UNHCR and IDMC via the
+              World Bank. The service checks these once a day. Counts include all causes and cannot be
+              attributed to a specific conflict.
             </p>
             <p>
               Analytics compares annual UCDP estimates by location with real GDP growth and consumer
@@ -351,14 +353,17 @@ export default function App() {
         </footer>
       </main>
       {selected && (
-        <Details
+        <Guide
+          key={selected.id}
           item={selected}
           asOf={catalog.asOf}
-          reports={reportsFor(reports, [selected])}
+          count={caseReports.length}
           saved={saved.includes(selected.id)}
           toggle={() => toggle(selected.id)}
           close={() => select(undefined)}
-        />
+        >
+          <Reports reports={caseReports} />
+        </Guide>
       )}
     </>
   )

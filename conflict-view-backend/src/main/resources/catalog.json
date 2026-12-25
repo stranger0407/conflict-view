@@ -9,13 +9,13 @@
         "RU",
         "UA"
       ],
-      "lat": 49.0,
-      "lng": 32.0,
+      "lat": 49,
+      "lng": 32,
       "severity": "CRITICAL",
       "kind": "WAR",
       "status": "ACTIVE",
       "start": "2022-02-24",
-      "summary": "Full-scale Russian invasion of Ukraine launched in February 2022 following years of escalating tensions. The conflict involves large-scale ground, air, and naval operations across eastern and southern Ukraine.",
+      "summary": "Russia’s full-scale invasion in 2022 expanded a war that began in 2014. At stake are who controls Ukrainian territory and how Ukraine can secure its borders.",
       "terms": [
         "ukraine",
         "ukrainian",
@@ -24,7 +24,61 @@
         "donetsk",
         "kharkiv",
         "zelensky"
-      ]
+      ],
+      "guide": {
+        "origins": "Ukraine became independent when the Soviet Union broke up. After protests forced a change of government in Kyiv in 2014, Russia seized Crimea and backed separatists in the east. The Minsk agreements left the order of a ceasefire, elections and border control unresolved.",
+        "impact": "Strikes on energy infrastructure have disrupted heating, water and hospital care far from the front. A ceasefire would still leave questions about displaced families, occupied land and security guarantees.",
+        "timeline": [
+          {
+            "title": "1991",
+            "body": "Ukrainians voted for independence."
+          },
+          {
+            "title": "2014",
+            "body": "Russia annexed Crimea in a move widely rejected internationally. Fighting spread in the Donbas."
+          },
+          {
+            "title": "2015",
+            "body": "A second Minsk agreement set out steps toward a ceasefire and political settlement."
+          },
+          {
+            "title": "Feb 2022",
+            "body": "Russian troops invaded from several directions, including toward Kyiv."
+          },
+          {
+            "title": "Feb 2025",
+            "body": "Three years into the invasion, UNHCR estimated that 10.6 million Ukrainians were displaced inside the country or abroad. Attacks on power infrastructure disrupted winter services."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Ukraine",
+            "body": "Its government and armed forces seek to defend sovereignty and recover occupied territory."
+          },
+          {
+            "title": "Russia",
+            "body": "Its forces invaded Ukraine. Moscow claims Ukrainian regions and opposes Ukraine joining NATO."
+          },
+          {
+            "title": "European and US partners",
+            "body": "They have supplied arms, training and financial assistance to Ukraine and imposed sanctions on Russia."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine"
+          },
+          {
+            "label": "UN Ukraine · Impact on civilians",
+            "url": "https://ukraine.un.org/en/289756-statement-un-resident-and-humanitarian-coordinator-ukraine-matthias-schmale-third-year-mark"
+          },
+          {
+            "label": "UNHCR · Three years of displacement",
+            "url": "https://ukraine.un.org/en/289506-unhcr-after-three-years-war-ukrainians-need-peace-and-aid"
+          }
+        ]
+      }
     },
     {
       "id": "gaza",
@@ -40,14 +94,72 @@
       "kind": "WAR",
       "status": "ACTIVE",
       "start": "2023-10-07",
-      "summary": "Major escalation following Hamas attacks on Israel on October 7, 2023, resulting in ongoing Israeli military operations in Gaza. Significant humanitarian crisis with high civilian casualties.",
+      "summary": "The Hamas-led attacks in Israel on 7 October 2023 and Israel’s subsequent military campaign in Gaza marked a new phase of the Israeli–Palestinian conflict.",
       "terms": [
         "gaza",
         "hamas",
         "palestinian",
         "west bank",
         "rafah"
-      ]
+      ],
+      "guide": {
+        "origins": "The wider dispute concerns land, security, Palestinian self-determination, refugees and Jerusalem. After Hamas took control of Gaza in 2007, Israel tightened restrictions on movement and goods, with Egypt also restricting its border. Repeated fighting left these issues unresolved.",
+        "impact": "Hostage families have sought the return of those taken into Gaza. Palestinian families have faced repeated displacement and the destruction of housing, health facilities and water systems. Relief access and who governs Gaza are central to negotiations.",
+        "timeline": [
+          {
+            "title": "1948",
+            "body": "Israel declared independence. War displaced hundreds of thousands of Palestinians, an event Palestinians call the Nakba."
+          },
+          {
+            "title": "1967",
+            "body": "Israel captured Gaza, the West Bank and East Jerusalem in the June war."
+          },
+          {
+            "title": "2005–07",
+            "body": "Israel withdrew settlers and permanent ground forces from Gaza. Hamas later took control after fighting with Fatah."
+          },
+          {
+            "title": "Oct 2023",
+            "body": "Hamas-led attackers killed civilians and took hostages. Israel began extensive air and ground operations."
+          },
+          {
+            "title": "Jan–Mar 2025",
+            "body": "A ceasefire enabled hostage and prisoner releases before large-scale fighting resumed."
+          },
+          {
+            "title": "Oct 2025",
+            "body": "A new ceasefire enabled further releases and renewed debate over disarmament and government in Gaza."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Israel",
+            "body": "The government said its campaign aimed to bring hostages home and dismantle Hamas’s military and governing capacity."
+          },
+          {
+            "title": "Hamas and other armed groups",
+            "body": "Hamas governed Gaza and led the October attacks. Other groups, including Palestinian Islamic Jihad, also fought Israeli forces."
+          },
+          {
+            "title": "Palestinian Authority",
+            "body": "The Fatah-led authority administers parts of the West Bank and is a political rival of Hamas."
+          },
+          {
+            "title": "Egypt, Qatar and the US",
+            "body": "Mediators have negotiated pauses, hostage releases, prisoner exchanges and aid access."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict"
+          },
+          {
+            "label": "United Nations · History of Palestine",
+            "url": "https://www.un.org/unispal/en/history"
+          }
+        ]
+      }
     },
     {
       "id": "syria",
@@ -57,18 +169,68 @@
         "SY"
       ],
       "lat": 34.8,
-      "lng": 39.0,
+      "lng": 39,
       "severity": "HIGH",
       "kind": "CIVIL_UNREST",
       "status": "ACTIVE",
       "start": "2011-03-15",
-      "summary": "Ongoing multi-sided conflict involving government forces, various rebel factions, Kurdish groups, and foreign powers. Large humanitarian crisis with millions displaced.",
+      "summary": "A crackdown on protests grew into a civil war. The fall of Bashar al-Assad in December 2024 changed who governed Damascus and opened a struggle over how to rebuild the state.",
       "terms": [
         "syria",
         "syrian",
         "damascus",
         "aleppo"
-      ]
+      ],
+      "guide": {
+        "origins": "Decades of authoritarian rule and exclusion drove calls for reform. As security forces cracked down, opposition groups armed themselves. Foreign intervention and the rise of Islamic State added overlapping conflicts over territory and political control.",
+        "impact": "Millions fled their homes. For people considering a return, destroyed housing, missing relatives, unexploded weapons and the treatment of minority communities matter as much as a change in leadership.",
+        "timeline": [
+          {
+            "title": "2011",
+            "body": "Protests spread from Daraa. State violence and defections helped turn the uprising into armed conflict."
+          },
+          {
+            "title": "2014",
+            "body": "Islamic State declared a caliphate across parts of Syria and Iraq."
+          },
+          {
+            "title": "2015",
+            "body": "Russia intervened militarily in support of Assad."
+          },
+          {
+            "title": "Dec 2024",
+            "body": "An offensive led by Hayat Tahrir al-Sham captured Damascus. Assad fled."
+          },
+          {
+            "title": "2025",
+            "body": "Transitional authorities and Kurdish-led forces agreed in principle to integrate institutions in the northeast."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Transitional authorities",
+            "body": "Ahmed al-Sharaa emerged from the coalition that toppled Assad and led efforts to consolidate central authority."
+          },
+          {
+            "title": "Syrian Democratic Forces",
+            "body": "This Kurdish-led coalition fought Islamic State with US support and negotiated the future of northeastern Syria."
+          },
+          {
+            "title": "Outside powers",
+            "body": "Russia and Iran backed Assad. Türkiye supported opposition factions and opposed Kurdish forces it links to the PKK."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria"
+          },
+          {
+            "label": "UN Human Rights Council · Syria inquiry",
+            "url": "https://digitallibrary.un.org/record/4081875/files/A_HRC_58_66-EN.pdf"
+          }
+        ]
+      }
     },
     {
       "id": "yemen",
@@ -78,17 +240,71 @@
         "YE"
       ],
       "lat": 15.5,
-      "lng": 48.0,
+      "lng": 48,
       "severity": "HIGH",
       "kind": "CIVIL_UNREST",
       "status": "ACTIVE",
       "start": "2014-09-21",
-      "summary": "Complex civil war between the internationally recognized government (backed by Saudi-led coalition) and Houthi forces. One of the world's worst humanitarian crises.",
+      "summary": "Yemen’s political transition collapsed when the Houthi movement took the capital. A regional military intervention and a separate southern independence movement complicated the fight over national power.",
       "terms": [
         "yemen",
         "yemeni",
         "sanaa"
-      ]
+      ],
+      "guide": {
+        "origins": "After the 2011 uprising, disputes over political representation, regional autonomy and the allocation of resources persisted. The Houthis, rooted in the north, allied for a time with forces loyal to former president Ali Abdullah Saleh and advanced on Sanaa.",
+        "impact": "Divided institutions have disrupted salaries and trade. In a country dependent on imported food, port access, fuel prices and the value of local currency can determine whether a family can afford a meal.",
+        "timeline": [
+          {
+            "title": "2011–12",
+            "body": "Saleh handed power to his deputy, Abdrabbuh Mansur Hadi, under a negotiated transition."
+          },
+          {
+            "title": "2014",
+            "body": "The Houthis seized Sanaa."
+          },
+          {
+            "title": "2015",
+            "body": "A Saudi-led coalition intervened to support Hadi’s government."
+          },
+          {
+            "title": "2022",
+            "body": "A UN-mediated truce reduced major fighting. Hadi transferred authority to a presidential council."
+          },
+          {
+            "title": "2023",
+            "body": "Houthi attacks on shipping connected the Yemeni conflict to the war in Gaza."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Houthis (Ansar Allah)",
+            "body": "The Iran-backed movement controls Sanaa and much of the northwest."
+          },
+          {
+            "title": "Presidential Leadership Council",
+            "body": "The internationally recognized executive brings together factions opposed to Houthi rule."
+          },
+          {
+            "title": "Southern Transitional Council",
+            "body": "The UAE-backed group seeks southern self-rule and has also held seats on the presidential council."
+          },
+          {
+            "title": "Saudi Arabia and Iran",
+            "body": "Saudi Arabia led the intervention supporting the government. Iran has provided support to the Houthis."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen"
+          },
+          {
+            "label": "UN Special Envoy · Peace process",
+            "url": "https://osesgy.unmissions.org/en/osesgy-background"
+          }
+        ]
+      }
     },
     {
       "id": "iraq",
@@ -97,18 +313,76 @@
       "countries": [
         "IQ"
       ],
-      "lat": 33.0,
-      "lng": 44.0,
+      "lat": 33,
+      "lng": 44,
       "severity": "MEDIUM",
       "kind": "TERRORISM",
       "status": "ACTIVE",
       "start": "2013-01-01",
-      "summary": "Ongoing security challenges including ISIS remnants, militia activities, and political instability following years of conflict. Periodic attacks and tensions.",
+      "summary": "Iraq defeated Islamic State’s territorial rule in 2017. The struggle over who controls armed force and how the state shares power persisted.",
       "terms": [
         "iraq",
         "iraqi",
         "baghdad"
-      ]
+      ],
+      "guide": {
+        "origins": "The overthrow of Saddam Hussein in 2003 disrupted the army and state institutions. Insurgency, sectarian violence and political exclusion helped militant networks rebuild. War in neighboring Syria gave Islamic State room to expand across the border.",
+        "impact": "Survivors of attacks on Yazidis and other communities have sought justice and the return of missing relatives. Damaged towns, land disputes and insecurity have complicated returns even years after fighting receded.",
+        "timeline": [
+          {
+            "title": "2003",
+            "body": "A US-led invasion overthrew Saddam Hussein."
+          },
+          {
+            "title": "2006",
+            "body": "The bombing of the Samarra shrine intensified sectarian killings."
+          },
+          {
+            "title": "2014",
+            "body": "Islamic State captured Mosul and attacked Yazidi communities in Sinjar."
+          },
+          {
+            "title": "2017",
+            "body": "Iraqi forces retook Mosul. Baghdad declared victory over the group’s territorial control."
+          },
+          {
+            "title": "Dec 2025",
+            "body": "The mandate of the UN Assistance Mission for Iraq ended after more than two decades supporting political institutions and reconstruction."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Iraqi government",
+            "body": "Federal forces work to suppress insurgent cells and assert authority over armed formations."
+          },
+          {
+            "title": "Islamic State (ISIS)",
+            "body": "The group lost its territorial base but retained networks capable of attacks."
+          },
+          {
+            "title": "Popular Mobilization Forces",
+            "body": "An umbrella of armed groups incorporated into state structures. Some factions maintain close ties to Iran."
+          },
+          {
+            "title": "Kurdistan Regional Government",
+            "body": "Its Peshmerga fought ISIS. Disputes with Baghdad include territory and oil revenue."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/political-instability-iraq"
+          },
+          {
+            "label": "UNITAD · Investigating crimes in Iraq",
+            "url": "https://iraq.un.org/sites/default/files/2024-06/S2024408%20UNITAD%20SG%20report%20May%202024_EN.pdf"
+          },
+          {
+            "label": "UN Peace Operations · Mission history",
+            "url": "https://peacekeeping.un.org/en/united-nations-assistance-mission-for-iraq-unami-2003-2025"
+          }
+        ]
+      }
     },
     {
       "id": "sudan",
@@ -123,14 +397,64 @@
       "kind": "CIVIL_UNREST",
       "status": "ACTIVE",
       "start": "2023-04-15",
-      "summary": "Conflict between the Sudanese Armed Forces and the Rapid Support Forces (RSF) that erupted in April 2023. One of the world's fastest-growing humanitarian crises.",
+      "summary": "Sudan’s army and a powerful paramilitary force went to war after sharing power. A dispute over who would command a unified military derailed a promised transition to civilian government.",
       "terms": [
         "sudan",
         "sudanese",
         "darfur",
         "khartoum",
         "el fasher"
-      ]
+      ],
+      "guide": {
+        "origins": "Omar al-Bashir built rival security forces to protect his rule. The Rapid Support Forces grew out of militias used in Darfur. After Bashir fell, the army and the RSF cooperated to remove civilian leaders, then split over command, integration deadlines and control of resources.",
+        "impact": "Fighting spread from Khartoum into residential areas and deepened violence in Darfur. Families fled across borders and within Sudan. Disrupted markets, blocked aid routes and damage to hospitals magnified hunger and disease.",
+        "timeline": [
+          {
+            "title": "2003",
+            "body": "War in Darfur intensified as the government mobilized militias against rebel groups."
+          },
+          {
+            "title": "2019",
+            "body": "Mass protests and military intervention ended Bashir’s rule. Civilian and military leaders agreed to share power."
+          },
+          {
+            "title": "Oct 2021",
+            "body": "Army and RSF leaders displaced the civilian-led government in a coup."
+          },
+          {
+            "title": "Apr 2023",
+            "body": "Fighting broke out in Khartoum and elsewhere as talks on integrating the forces stalled."
+          },
+          {
+            "title": "2025",
+            "body": "The army retook much of Khartoum while fighting continued in Darfur and Kordofan."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Sudanese Armed Forces (SAF)",
+            "body": "The regular army, led by Abdel Fattah al-Burhan, seeks to restore its command over the country’s security forces."
+          },
+          {
+            "title": "Rapid Support Forces (RSF)",
+            "body": "The paramilitary force led by Mohamed Hamdan Dagalo, known as Hemedti, built an independent military and economic base."
+          },
+          {
+            "title": "Civilian networks",
+            "body": "Pro-democracy movements have pressed for civilian government. Neighborhood emergency groups have organized food and medical aid."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan"
+          },
+          {
+            "label": "United Nations · Background on Sudan",
+            "url": "https://www.un.org/en/spotlight-on-sudan/background"
+          }
+        ]
+      }
     },
     {
       "id": "dr-congo",
@@ -140,12 +464,12 @@
         "CD"
       ],
       "lat": -1.5,
-      "lng": 29.0,
+      "lng": 29,
       "severity": "HIGH",
       "kind": "CIVIL_UNREST",
       "status": "ACTIVE",
       "start": "1996-01-01",
-      "summary": "Long-running conflict in eastern Democratic Republic of Congo involving dozens of armed groups. Recent escalation with M23 rebel advances backed by Rwanda.",
+      "summary": "In eastern Democratic Republic of the Congo, the M23 rebellion overlaps with older conflicts over land, citizenship and border security. Many other armed groups operate independently.",
       "terms": [
         "congo",
         "congolese",
@@ -153,7 +477,57 @@
         "m23",
         "goma",
         "kivu"
-      ]
+      ],
+      "guide": {
+        "origins": "The aftermath of Rwanda’s genocide brought refugees and armed groups into eastern Congo. Two regional wars left rival networks of fighters. Failed promises to integrate former rebels and protect communities helped drive new rebellions. Control of mines and trade routes helps finance armed groups.",
+        "impact": "Families have fled repeatedly, including from displacement camps. When fighting cuts routes to Goma and Bukavu, food, medicine and livelihoods are disrupted across the region.",
+        "timeline": [
+          {
+            "title": "1994",
+            "body": "Refugees and perpetrators of the genocide in Rwanda crossed into what was then Zaire."
+          },
+          {
+            "title": "1996–2003",
+            "body": "Two wars drew in neighboring states. Armed groups remained active after the peace process."
+          },
+          {
+            "title": "2012–13",
+            "body": "M23 emerged, briefly captured Goma and was then defeated militarily."
+          },
+          {
+            "title": "2021",
+            "body": "M23 resumed major operations."
+          },
+          {
+            "title": "2025",
+            "body": "M23 captured Goma and Bukavu. UN Security Council Resolution 2773 demanded its withdrawal and an end to Rwandan support."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Congolese government",
+            "body": "The national army has fought M23 alongside local armed groups known collectively as Wazalendo."
+          },
+          {
+            "title": "M23 and the Congo River Alliance",
+            "body": "The rebellion has cited protection of Congolese Tutsi communities and grievances over previous agreements."
+          },
+          {
+            "title": "Rwanda",
+            "body": "UN investigators have documented military support for M23. Kigali cites threats from the FDLR, an armed group with roots in the aftermath of the genocide."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo"
+          },
+          {
+            "label": "UN Security Council · Resolution 2773",
+            "url": "https://documents.un.org/api/symbol/access?l=en&s=s%2Fres%2F2773%282025%29&t=pdf"
+          }
+        ]
+      }
     },
     {
       "id": "ethiopia",
@@ -162,19 +536,69 @@
       "countries": [
         "ET"
       ],
-      "lat": 10.0,
+      "lat": 10,
       "lng": 38.5,
       "severity": "HIGH",
       "kind": "CIVIL_UNREST",
       "status": "MONITORING",
       "start": "2020-11-03",
-      "summary": "Conflict following the Tigray War (2020-2022) with ongoing instability. Peace deal signed in November 2022 but tensions and ethnic violence persist in Amhara and other regions.",
+      "summary": "The war in Tigray and the fighting in Amhara are linked but distinct. A 2022 agreement ended major fighting between the federal government and Tigrayan forces, while tensions over territory and local security persisted.",
       "terms": [
         "ethiopia",
         "ethiopian",
         "tigray",
         "amhara"
-      ]
+      ],
+      "guide": {
+        "origins": "Prime Minister Abiy Ahmed’s reorganization of national politics reduced the influence of the Tigray People’s Liberation Front. A dispute over elections sharpened the split. Amhara fighters later resisted federal plans to reorganize regional forces they saw as essential to local protection.",
+        "impact": "Disputed territory complicates returns for displaced residents. Disrupted farming, attacks on civilians and barriers to healthcare have affected communities on several sides of regional borders.",
+        "timeline": [
+          {
+            "title": "2018",
+            "body": "Abiy became prime minister after years of protests."
+          },
+          {
+            "title": "2020",
+            "body": "Tigray held a disputed regional election. War broke out in November."
+          },
+          {
+            "title": "Nov 2022",
+            "body": "The federal government and the Tigray People’s Liberation Front signed the Pretoria cessation of hostilities agreement."
+          },
+          {
+            "title": "2023",
+            "body": "Plans to integrate regional security forces triggered protests and fighting in Amhara."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Federal government",
+            "body": "Its army fought Tigrayan forces and later confronted militias in Amhara."
+          },
+          {
+            "title": "Tigray People’s Liberation Front (TPLF)",
+            "body": "The regional party challenged federal authority and negotiated the Pretoria agreement."
+          },
+          {
+            "title": "Fano",
+            "body": "Decentralized Amhara militias fought alongside federal forces in Tigray before some turned against them."
+          },
+          {
+            "title": "Eritrea",
+            "body": "Eritrean forces intervened against the TPLF. Eritrea was outside the Pretoria agreement."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia"
+          },
+          {
+            "label": "UN human rights experts · Ethiopia inquiry",
+            "url": "https://www.ohchr.org/sites/default/files/documents/hrbodies/hrcouncil/chreetiopia/A_HRC_54_55_AUV.pdf"
+          }
+        ]
+      }
     },
     {
       "id": "somalia",
@@ -183,19 +607,69 @@
       "countries": [
         "SO"
       ],
-      "lat": 6.0,
-      "lng": 46.0,
+      "lat": 6,
+      "lng": 46,
       "severity": "HIGH",
       "kind": "TERRORISM",
       "status": "ACTIVE",
       "start": "2006-01-01",
-      "summary": "Al-Shabaab insurgency against the Somali Federal Government with regular attacks, assassinations, and territorial control in rural areas. Ongoing AMISOM/ATMIS support.",
+      "summary": "Al-Shabaab challenges the Somali state by fighting its forces and running parallel systems of taxation and justice. Control of a town can differ from control of the roads and farms around it.",
       "terms": [
         "somalia",
         "somali",
         "al-shabaab",
         "mogadishu"
-      ]
+      ],
+      "guide": {
+        "origins": "After the central state collapsed, local authorities and armed factions competed to govern. Al-Shabaab emerged from the Islamic Courts movement. Opposition to Ethiopian intervention helped it recruit, and coercive taxation helped it survive losses in the cities.",
+        "impact": "Households and traders can face demands for payments from several authorities. Road restrictions and attacks on wells and relief supplies make drought and food shortages harder to survive.",
+        "timeline": [
+          {
+            "title": "1991",
+            "body": "The central government collapsed after the overthrow of Siad Barre."
+          },
+          {
+            "title": "2006",
+            "body": "Ethiopian troops intervened against the Islamic Courts Union. Al-Shabaab grew as an insurgent force."
+          },
+          {
+            "title": "2011",
+            "body": "Al-Shabaab withdrew from much of Mogadishu but retained rural influence."
+          },
+          {
+            "title": "2022",
+            "body": "Federal forces and local militias launched a renewed campaign against the group."
+          },
+          {
+            "title": "2025",
+            "body": "The African Union’s AUSSOM mission succeeded ATMIS."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Federal and regional forces",
+            "body": "Somali security forces work with community militias, although political disputes can impede cooperation."
+          },
+          {
+            "title": "Al-Shabaab",
+            "body": "The al-Qaeda affiliate seeks to replace the federal system with its own rule."
+          },
+          {
+            "title": "African Union partners",
+            "body": "Regional troops have supported Somali forces and protected infrastructure through successive AU missions."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia"
+          },
+          {
+            "label": "UN Peacekeeping · Supporting the AU mission",
+            "url": "https://peacekeeping.un.org/sites/default/files/gapo_issue_paper_compendium_2025.pdf"
+          }
+        ]
+      }
     },
     {
       "id": "sahel",
@@ -206,19 +680,69 @@
         "BF",
         "NE"
       ],
-      "lat": 15.0,
-      "lng": -2.0,
+      "lat": 15,
+      "lng": -2,
       "severity": "HIGH",
       "kind": "TERRORISM",
       "status": "ACTIVE",
       "start": "2012-01-01",
-      "summary": "Jihadist insurgency spreading across Mali, Burkina Faso, and Niger. Involves JNIM and ISIS-Sahel. Military coups in all three countries have complicated regional response.",
+      "summary": "Insurgencies that expanded from northern Mali have spread across central Mali, Burkina Faso and western Niger. Rival groups compete with governments and with each other.",
       "terms": [
         "sahel",
         "burkina faso",
         "mali",
         "niger"
-      ]
+      ],
+      "guide": {
+        "origins": "A rebellion and a coup in Mali created an opening for armed Islamist groups. In rural areas, disputes over grazing, land and protection gave militants opportunities to recruit. Abuses by security forces and militias have deepened mistrust in some communities.",
+        "impact": "Blockades can isolate towns from markets for months. Farmers lose access to fields, herders face unsafe routes and displaced children miss school. A national average can obscure these concentrated losses.",
+        "timeline": [
+          {
+            "title": "2012",
+            "body": "Tuareg-led rebels and Islamist factions took territory in northern Mali before their alliance fractured."
+          },
+          {
+            "title": "2013",
+            "body": "France intervened at Mali’s request to stop a southward offensive."
+          },
+          {
+            "title": "2017",
+            "body": "Several al-Qaeda-linked factions united as JNIM."
+          },
+          {
+            "title": "2020–23",
+            "body": "Military takeovers in Mali, Burkina Faso and Niger changed regional security partnerships."
+          },
+          {
+            "title": "2023",
+            "body": "The three governments formed the Alliance of Sahel States. The UN mission in Mali withdrew."
+          }
+        ],
+        "parties": [
+          {
+            "title": "National armies",
+            "body": "The three military-led states have coordinated operations while turning away from former French security partnerships."
+          },
+          {
+            "title": "JNIM",
+            "body": "An al-Qaeda-linked coalition seeks influence through armed attacks, coercion and local bargains."
+          },
+          {
+            "title": "Islamic State in the Sahel",
+            "body": "A rival network operates across the border region and has fought JNIM as well as state forces."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel"
+          },
+          {
+            "label": "UNHCR · Displacement in the central Sahel",
+            "url": "https://www.unhcr.org/news/press-releases/unhcr-s-salih-calls-greater-investment-protection-and-solutions-central-sahel"
+          }
+        ]
+      }
     },
     {
       "id": "mozambique",
@@ -227,17 +751,67 @@
       "countries": [
         "MZ"
       ],
-      "lat": -12.0,
-      "lng": 40.0,
+      "lat": -12,
+      "lng": 40,
       "severity": "HIGH",
       "kind": "TERRORISM",
       "status": "ACTIVE",
       "start": "2017-10-05",
-      "summary": "Islamist insurgency in northern Mozambique's Cabo Delgado province, linked to ISIS. Significant displacement and humanitarian impact near major LNG projects.",
+      "summary": "An insurgency in Mozambique’s northern Cabo Delgado province has uprooted coastal communities. The fighting began before the province’s gas projects could deliver many of the jobs residents expected.",
       "terms": [
         "mozambique",
         "cabo delgado"
-      ]
+      ],
+      "guide": {
+        "origins": "Longstanding exclusion, tensions over religious authority and uneven access to land and livelihoods helped militants recruit. A local movement later aligned with Islamic State. Large investment projects raised the stakes over who benefited from natural resources.",
+        "impact": "Families escaping coastal attacks have traveled by boat or on foot to host communities. Retaking a district center does little for a farmer who still cannot safely reach a field.",
+        "timeline": [
+          {
+            "title": "2017",
+            "body": "Militants attacked police facilities in Mocímboa da Praia."
+          },
+          {
+            "title": "2020",
+            "body": "Insurgents seized the strategic port town."
+          },
+          {
+            "title": "Mar 2021",
+            "body": "An attack on Palma displaced residents and disrupted a major gas project."
+          },
+          {
+            "title": "Jul 2021",
+            "body": "Rwanda sent troops. A Southern African Development Community mission also deployed."
+          },
+          {
+            "title": "2024",
+            "body": "The regional mission withdrew while Rwandan forces remained."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Mozambican authorities",
+            "body": "The armed forces and local auxiliaries have tried to regain control and protect settlements."
+          },
+          {
+            "title": "Islamic State Mozambique",
+            "body": "Local insurgents, sometimes called al-Shabab, are distinct from the Somali group of the same name."
+          },
+          {
+            "title": "Rwanda and regional partners",
+            "body": "Foreign deployments helped retake towns, with uneven protection in outlying areas."
+          }
+        ],
+        "sources": [
+          {
+            "label": "ACLED · Civilian protection",
+            "url": "https://acleddata.com/report/rwanda-mozambique-limits-civilian-protection"
+          },
+          {
+            "label": "UNHCR · Flight from Palma",
+            "url": "https://www.unhcr.org/news/briefing/2021/4/608bb1be4/nearly-30000-people-displaced-march-attacks-northern-mozambique.html"
+          }
+        ]
+      }
     },
     {
       "id": "myanmar",
@@ -246,19 +820,69 @@
       "countries": [
         "MM"
       ],
-      "lat": 19.0,
-      "lng": 96.0,
+      "lat": 19,
+      "lng": 96,
       "severity": "HIGH",
       "kind": "CIVIL_UNREST",
       "status": "ACTIVE",
       "start": "2021-02-01",
-      "summary": "Armed conflict following the February 2021 military coup. Growing People's Defence Force resistance allied with ethnic armed organizations. Significant territory under rebel control.",
+      "summary": "The 2021 military coup turned a nationwide civil resistance movement into an armed struggle that intersected with decades of wars over ethnic autonomy.",
       "terms": [
         "myanmar",
         "burma",
         "rohingya",
         "rakhine"
-      ]
+      ],
+      "guide": {
+        "origins": "The military retained extensive powers during a period of elected government. When it rejected the 2020 election outcome and detained civilian leaders, repression pushed some protesters toward armed resistance. Ethnic organizations brought their own territorial goals and experience to the fight.",
+        "impact": "Air strikes, recruitment and damage to clinics have displaced families. Rohingya communities face particular risks after years of statelessness, persecution and flight across the border to Bangladesh.",
+        "timeline": [
+          {
+            "title": "1962",
+            "body": "The army seized power, beginning decades of military dominance."
+          },
+          {
+            "title": "2017",
+            "body": "A military campaign in Rakhine State drove hundreds of thousands of Rohingya into Bangladesh."
+          },
+          {
+            "title": "Feb 2021",
+            "body": "The military detained elected leaders and seized power."
+          },
+          {
+            "title": "2021",
+            "body": "Opponents formed the National Unity Government and local People’s Defence Forces."
+          },
+          {
+            "title": "Oct 2023",
+            "body": "The Three Brotherhood Alliance launched Operation 1027, capturing significant border territory."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Myanmar military (Tatmadaw)",
+            "body": "The armed forces overthrew the elected government and used air power against opponents."
+          },
+          {
+            "title": "National Unity Government",
+            "body": "Opposition representatives advocate federal democracy and coordinate with many local resistance units."
+          },
+          {
+            "title": "Ethnic armed organizations",
+            "body": "Groups including the Arakan Army and Kachin Independence Army pursue distinct regional aims and make different alliances."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar"
+          },
+          {
+            "label": "UN Human Rights Council · Myanmar",
+            "url": "https://bangkok.ohchr.org/sites/default/files/documents/2024-06/g2129053.pdf"
+          }
+        ]
+      }
     },
     {
       "id": "afghanistan",
@@ -267,19 +891,69 @@
       "countries": [
         "AF"
       ],
-      "lat": 33.0,
-      "lng": 65.0,
+      "lat": 33,
+      "lng": 65,
       "severity": "HIGH",
       "kind": "POLITICAL",
       "status": "ACTIVE",
       "start": "2021-08-15",
-      "summary": "Taliban governance following US withdrawal in 2021. Ongoing ISIS-K attacks, economic collapse, severe restrictions on women, and intermittent operations against remnant resistance.",
+      "summary": "The Taliban’s return to Kabul ended the war against the former republic. It left Afghans facing new restrictions on daily life, attacks by Islamic State and a sharp contraction in outside support.",
       "terms": [
         "afghanistan",
         "afghan",
         "taliban",
         "kabul"
-      ]
+      ],
+      "guide": {
+        "origins": "Decades of war weakened institutions and made the republic heavily dependent on foreign funding. The Taliban built a rural insurgency and negotiated a US withdrawal. As foreign forces left, provincial centers fell rapidly and the government collapsed.",
+        "impact": "Restrictions on girls’ education and women’s employment have narrowed family incomes and access to services. The loss of international funding also made it harder to pay staff in health and education.",
+        "timeline": [
+          {
+            "title": "1996",
+            "body": "The Taliban captured Kabul and established their first government."
+          },
+          {
+            "title": "2001",
+            "body": "A US-led intervention after the September 11 attacks toppled the Taliban government."
+          },
+          {
+            "title": "2020",
+            "body": "The US and Taliban signed the Doha agreement setting out a withdrawal timetable."
+          },
+          {
+            "title": "Aug 2021",
+            "body": "The Taliban entered Kabul as the republic collapsed."
+          },
+          {
+            "title": "2022",
+            "body": "Authorities barred women from universities after excluding most girls from secondary school."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Taliban authorities",
+            "body": "The movement exercises de facto national power and enforces its interpretation of Islamic law."
+          },
+          {
+            "title": "Islamic State Khorasan (IS-K)",
+            "body": "A rival militant group has attacked Taliban targets and civilians, including Shia Hazara communities."
+          },
+          {
+            "title": "National Resistance Front",
+            "body": "An armed opposition movement has challenged Taliban control in parts of the north."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/backgrounders/taliban-afghanistan"
+          },
+          {
+            "label": "UN Women · Rights in Afghanistan",
+            "url": "https://chile.unwomen.org/sites/default/files/2021-12/Gender-alert-Womens-rights-in-Afghanistan-en.pdf"
+          }
+        ]
+      }
     },
     {
       "id": "pakistan",
@@ -294,13 +968,63 @@
       "kind": "TERRORISM",
       "status": "ACTIVE",
       "start": "2007-12-14",
-      "summary": "Tehrik-i-Taliban Pakistan (TTP) insurgency with increased attacks following Taliban control of Afghanistan. Cross-border tensions with Afghanistan.",
+      "summary": "Tehrik-e-Taliban Pakistan, or TTP, is a coalition fighting the Pakistani state. Its relationship with the Taliban governing neighboring Afghanistan has made the insurgency a source of interstate tension.",
       "terms": [
         "pakistani taliban",
         "tehrik-i-taliban",
         "khyber pakhtunkhwa",
         "ttp"
-      ]
+      ],
+      "guide": {
+        "origins": "Military operations in Pakistan’s border regions helped bring disparate militant factions together. The coalition survived splits and offensives, then regrouped. Islamabad says members operate from Afghanistan. Afghan authorities have disputed allegations that they provide sanctuary.",
+        "impact": "Residents of Khyber Pakhtunkhwa have faced attacks, displacement during military operations and interruptions to cross-border trade. Local protests have demanded protection from renewed violence.",
+        "timeline": [
+          {
+            "title": "2007",
+            "body": "Militant factions formed the TTP under Baitullah Mehsud."
+          },
+          {
+            "title": "2014",
+            "body": "Pakistan launched a major offensive in North Waziristan. TTP attackers later killed students and staff at a school in Peshawar."
+          },
+          {
+            "title": "2021",
+            "body": "The Afghan Taliban returned to power in Kabul, changing the regional balance."
+          },
+          {
+            "title": "2022",
+            "body": "The TTP ended a ceasefire reached during talks with Pakistan."
+          },
+          {
+            "title": "Feb 2026",
+            "body": "Fighting between Pakistan and the Afghan Taliban escalated across the border."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Pakistan",
+            "body": "The military and police target TTP networks. Islamabad has pressed Kabul to act against militants."
+          },
+          {
+            "title": "Tehrik-e-Taliban Pakistan",
+            "body": "The coalition opposes Pakistan’s constitutional order and has attacked security forces and civilians."
+          },
+          {
+            "title": "Afghan Taliban",
+            "body": "A distinct organization with historical ties to the TTP. Its representatives have also mediated talks."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan"
+          },
+          {
+            "label": "UN Security Council · TTP profile",
+            "url": "https://main.un.org/securitycouncil/en/sanctions/1267/aq_sanctions_list/summaries/entity/tehrik-e-taliban-pakistan-%28ttp%29"
+          }
+        ]
+      }
     },
     {
       "id": "haiti",
@@ -309,18 +1033,64 @@
       "countries": [
         "HT"
       ],
-      "lat": 19.0,
+      "lat": 19,
       "lng": -72.5,
       "severity": "HIGH",
       "kind": "CIVIL_UNREST",
       "status": "ACTIVE",
       "start": "2021-07-07",
-      "summary": "Severe gang violence and political instability following the assassination of President Moïse. Gang coalitions control large parts of Port-au-Prince causing a humanitarian crisis.",
+      "summary": "Armed groups in Haiti have used control of roads, neighborhoods and supply routes to exert political and economic power. The assassination of the president accelerated a deeper breakdown in public authority.",
       "terms": [
         "haiti",
         "haitian",
         "port-au-prince"
-      ]
+      ],
+      "guide": {
+        "origins": "Political and business patrons historically relied on armed groups. Kidnapping, extortion and control of transport gave some groups independent revenue. Weak courts, limited police capacity and a prolonged election crisis allowed them to expand.",
+        "impact": "Control of a road can determine whether food reaches a market or a patient can get to a hospital. Families have fled repeatedly as violence has spread beyond the capital.",
+        "timeline": [
+          {
+            "title": "2010",
+            "body": "A devastating earthquake damaged government facilities and public services in Port-au-Prince."
+          },
+          {
+            "title": "Jul 2021",
+            "body": "President Jovenel Moïse was assassinated amid a constitutional and political crisis."
+          },
+          {
+            "title": "2022",
+            "body": "A blockade at the Varreux fuel terminal disrupted transport, hospitals and water supplies."
+          },
+          {
+            "title": "2024",
+            "body": "Coordinated attacks hit prisons and transport infrastructure. A transitional council took office and a Kenya-led mission began deploying."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Armed coalitions",
+            "body": "Groups including Viv Ansanm have coordinated attacks despite rivalries over territory and revenue."
+          },
+          {
+            "title": "Haitian authorities",
+            "body": "The national police confront heavily armed groups while political leaders struggle to restore elected government."
+          },
+          {
+            "title": "International partners",
+            "body": "Kenya led a UN-authorized multinational effort to support Haitian police. The UN also supports a political process."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti"
+          },
+          {
+            "label": "UN Political Affairs · Security in Haiti",
+            "url": "https://dppa.un.org/en/node/99232"
+          }
+        ]
+      }
     },
     {
       "id": "mexico",
@@ -329,19 +1099,65 @@
       "countries": [
         "MX"
       ],
-      "lat": 23.0,
-      "lng": -102.0,
+      "lat": 23,
+      "lng": -102,
       "severity": "HIGH",
       "kind": "TERRORISM",
       "status": "ACTIVE",
       "start": "2006-12-11",
-      "summary": "Ongoing cartel conflicts causing high levels of homicide across multiple states. Major cartels including CJNG and Sinaloa fight for territorial control and trafficking routes.",
+      "summary": "Mexico’s organized criminal violence varies sharply by locality. Groups compete for trafficking corridors, extortion revenue and influence over local government.",
       "terms": [
         "mexican cartel",
         "sinaloa",
         "jalisco",
         "mexico cartel"
-      ]
+      ],
+      "guide": {
+        "origins": "A militarized campaign against trafficking organizations removed leaders but often left factions fighting over succession. Revenue from extortion and other local markets has made control of municipalities valuable even away from major smuggling routes.",
+        "impact": "Small businesses face demands for protection payments. Families searching for missing relatives and reporters covering crime face particular danger. Armed-conflict datasets capture only a portion of Mexico’s criminal violence.",
+        "timeline": [
+          {
+            "title": "2006",
+            "body": "President Felipe Calderón deployed the military in a major campaign against cartels."
+          },
+          {
+            "title": "2010s",
+            "body": "The Jalisco New Generation Cartel expanded as older organizations split."
+          },
+          {
+            "title": "2019",
+            "body": "Mexico created the National Guard to take on public security duties."
+          },
+          {
+            "title": "2024",
+            "body": "The detention of a senior Sinaloa leader in the United States preceded renewed factional fighting in Sinaloa."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Sinaloa factions",
+            "body": "Rival networks within the organization have competed for leadership, routes and markets."
+          },
+          {
+            "title": "Jalisco New Generation Cartel (CJNG)",
+            "body": "A major competitor with networks across several states."
+          },
+          {
+            "title": "Federal and local authorities",
+            "body": "Federal forces target organized crime. Municipal officials and police face pressure, corruption risks and threats."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/criminal-violence-mexico"
+          },
+          {
+            "label": "International Crisis Group · Local government and crime",
+            "url": "https://www.crisisgroup.org/sites/default/files/2023-06/099-mexicos-forgotten-mayors.pdf"
+          }
+        ]
+      }
     },
     {
       "id": "kashmir",
@@ -357,12 +1173,62 @@
       "kind": "BORDER_DISPUTE",
       "status": "MONITORING",
       "start": "1947-08-14",
-      "summary": "Long-standing territorial dispute over Kashmir between India and Pakistan, both nuclear-armed states. Periodic militant attacks, cross-border firing, and diplomatic tensions.",
+      "summary": "India and Pakistan claim Kashmir and administer different parts of it. Local political aspirations, an insurgency and repeated clashes across the Line of Control complicate the territorial dispute.",
       "terms": [
         "kashmir",
         "pahalgam",
         "line of control"
-      ]
+      ],
+      "guide": {
+        "origins": "At partition, the ruler of Jammu and Kashmir signed an accession agreement with India after an incursion from Pakistan. Pakistan contested the settlement. Disputes over representation and autonomy later fueled a local insurgency, with some groups receiving support from Pakistan.",
+        "impact": "Families divided by the Line of Control face restrictions on travel and trade. Militancy, security operations and displacement, including the flight of Kashmiri Pandits, have shaped different communities’ experiences.",
+        "timeline": [
+          {
+            "title": "1947–49",
+            "body": "The first India–Pakistan war ended with a UN-backed ceasefire and a divided territory."
+          },
+          {
+            "title": "1972",
+            "body": "The Simla Agreement defined the Line of Control after another war."
+          },
+          {
+            "title": "1989",
+            "body": "An armed insurgency gained momentum in the Kashmir Valley."
+          },
+          {
+            "title": "2019",
+            "body": "India revoked the region’s special constitutional status and reorganized the state into two union territories."
+          },
+          {
+            "title": "2025",
+            "body": "An attack on visitors near Pahalgam preceded strikes between India and Pakistan and a May ceasefire."
+          }
+        ],
+        "parties": [
+          {
+            "title": "India",
+            "body": "Administers Jammu and Kashmir and Ladakh and regards the territory as part of India."
+          },
+          {
+            "title": "Pakistan",
+            "body": "Administers areas including Azad Jammu and Kashmir and Gilgit-Baltistan and disputes Indian sovereignty."
+          },
+          {
+            "title": "Kashmiri communities",
+            "body": "Political positions range from closer integration to autonomy, independence or joining Pakistan. Armed groups represent only some of these views."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan"
+          },
+          {
+            "label": "UN military observers · Kashmir",
+            "url": "https://peacekeeping.un.org/en/factsheet/unmogip"
+          }
+        ]
+      }
     },
     {
       "id": "taiwan",
@@ -378,12 +1244,66 @@
       "kind": "POLITICAL",
       "status": "MONITORING",
       "start": "1949-12-07",
-      "summary": "Escalating military tensions across the Taiwan Strait with increased PLA military exercises and incursions into Taiwan's Air Defense Identification Zone.",
+      "summary": "Taiwan governs itself. The People’s Republic of China claims the island and has not ruled out force. Military pressure and uncertainty over how other governments would respond create a risk of escalation.",
       "terms": [
         "taiwan",
         "taiwanese",
         "taipei"
-      ]
+      ],
+      "guide": {
+        "origins": "China’s civil war left rival governments on either side of the strait in 1949. Taiwan later democratized. Beijing insists on eventual unification, while Taiwan’s parties disagree on how best to protect self-government and manage economic ties.",
+        "impact": "Military exercises can disrupt travel and shipping. Because Taiwan produces a large share of advanced semiconductors, an extended disruption could also affect manufacturers far outside East Asia.",
+        "timeline": [
+          {
+            "title": "1949",
+            "body": "The People’s Republic was established on the mainland. The Republic of China government moved to Taiwan."
+          },
+          {
+            "title": "1979",
+            "body": "Washington recognized Beijing and enacted the Taiwan Relations Act to sustain unofficial ties with Taiwan."
+          },
+          {
+            "title": "1996",
+            "body": "Taiwan held its first direct presidential election during a missile crisis."
+          },
+          {
+            "title": "2022",
+            "body": "China conducted major military exercises around Taiwan after a visit by US House Speaker Nancy Pelosi."
+          },
+          {
+            "title": "May 2024",
+            "body": "China held military exercises around Taiwan after Lai Ching-te took office as president."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Beijing",
+            "body": "The Chinese government seeks unification and uses diplomatic, economic and military pressure."
+          },
+          {
+            "title": "Taipei",
+            "body": "Taiwan’s elected government runs its own institutions and defense forces. Domestic views on cross-strait relations differ."
+          },
+          {
+            "title": "United States",
+            "body": "Maintains unofficial ties and provides defensive equipment, leaving its precise response to an attack uncertain."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-over-taiwan"
+          },
+          {
+            "label": "Brookings · US policy in the Taiwan Strait",
+            "url": "https://www.brookings.edu/wp-content/uploads/2026/03/FP-20260319-turpin.pdf"
+          },
+          {
+            "label": "Council on Foreign Relations · Military exercises",
+            "url": "https://www.cfr.org/articles/why-china-would-struggle-invade-taiwan"
+          }
+        ]
+      }
     },
     {
       "id": "iran",
@@ -400,13 +1320,71 @@
       "kind": "WAR",
       "status": "ACTIVE",
       "start": "2024-04-01",
-      "summary": "Direct military confrontation between Iran, Israel, and the United States. Escalated from proxy conflicts through Iranian missile attacks on Israel and US-Israeli strikes on Iranian nuclear and military facilities in 2025-2026.",
+      "summary": "Iran and Israel moved from a long rivalry fought largely through partners and covert operations to direct strikes. The United States entered the fighting against Iran amid disputes over nuclear activity and regional security.",
       "terms": [
         "iran",
         "iranian",
         "tehran",
         "strait of hormuz"
-      ]
+      ],
+      "guide": {
+        "origins": "Iran developed ties with armed groups across the region as a deterrent. Israel regards their weapons and Iran’s nuclear capabilities as threats. Iran says its nuclear program serves civilian purposes. A deal limiting enrichment unraveled after Washington withdrew and reimposed sanctions.",
+        "impact": "Attacks have exposed civilians across the region to missiles and air strikes. Disruption around the Strait of Hormuz affects fuel prices and trade well beyond the countries involved. Inspectors need access to assess damage to nuclear sites.",
+        "timeline": [
+          {
+            "title": "2015",
+            "body": "Iran and six powers agreed to limits and monitoring of Iran’s nuclear program in exchange for sanctions relief."
+          },
+          {
+            "title": "2018",
+            "body": "The US withdrew from the agreement and restored sanctions."
+          },
+          {
+            "title": "2024",
+            "body": "Iran and Israel exchanged direct attacks after a strike on Iran’s diplomatic compound in Damascus."
+          },
+          {
+            "title": "Jun 2025",
+            "body": "Israel struck Iranian military and nuclear sites. The US also bombed three nuclear facilities."
+          },
+          {
+            "title": "Feb 2026",
+            "body": "The US and Israel launched a new campaign against Iran. Iran retaliated against Israel and targets across the Gulf."
+          },
+          {
+            "title": "Jun 2026",
+            "body": "Pakistan-mediated talks led to a framework for de-escalation, with implementation disputed."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Iran",
+            "body": "Its government and Revolutionary Guards have developed missiles and supported regional armed groups."
+          },
+          {
+            "title": "Israel",
+            "body": "Its government seeks to prevent Iran from acquiring a nuclear weapon and to weaken forces attacking Israel."
+          },
+          {
+            "title": "United States",
+            "body": "Washington has used sanctions, negotiations and military force while supporting Israel’s defense."
+          },
+          {
+            "title": "International Atomic Energy Agency",
+            "body": "The IAEA monitors nuclear materials under safeguards agreements. It has no combat role."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
+          },
+          {
+            "label": "IAEA · Nuclear safeguards in Iran",
+            "url": "https://www.iaea.org/sites/default/files/documents/gov2025-50.pdf"
+          }
+        ]
+      }
     },
     {
       "id": "lebanon",
@@ -422,13 +1400,71 @@
       "kind": "WAR",
       "status": "ACTIVE",
       "start": "2023-10-08",
-      "summary": "Escalation along the Israel-Lebanon border following the Israel-Gaza war. Involves Israeli strikes on Hezbollah targets in Lebanon and Hezbollah rocket attacks on northern Israel. Pager explosions and senior leader assassinations in 2024.",
+      "summary": "The fighting across the Israel–Lebanon border connects the Gaza war with older disputes over territory, security and Hezbollah’s independent military power inside Lebanon.",
       "terms": [
         "lebanon",
         "lebanese",
         "hezbollah",
         "beirut"
-      ]
+      ],
+      "guide": {
+        "origins": "Hezbollah grew during Israel’s occupation of southern Lebanon. The 2006 war ended with a UN framework calling for Lebanese state forces and peacekeepers to secure the south. Hezbollah retained weapons, and the parties continued to dispute border issues and compliance.",
+        "impact": "Families on both sides of the border evacuated towns. Damage to homes, farmland and public infrastructure in southern Lebanon has made returning difficult. The UN Blue Line marks withdrawal and does not settle every border claim.",
+        "timeline": [
+          {
+            "title": "1982",
+            "body": "Israel invaded Lebanon. Hezbollah emerged during the ensuing occupation."
+          },
+          {
+            "title": "2000",
+            "body": "Israel withdrew from most of southern Lebanon. The UN identified the Blue Line to verify withdrawal."
+          },
+          {
+            "title": "2006",
+            "body": "A war ended with Security Council Resolution 1701."
+          },
+          {
+            "title": "Oct 2023",
+            "body": "Hezbollah began firing across the border in support of Palestinians in Gaza. Israel responded with strikes."
+          },
+          {
+            "title": "2024",
+            "body": "Israel expanded its campaign and sent troops into Lebanon. A cessation of hostilities took effect in November."
+          },
+          {
+            "title": "Mar 2026",
+            "body": "Renewed fighting brought a further Israeli ground offensive in Lebanon."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Hezbollah",
+            "body": "An Iran-backed Lebanese political and armed movement with a command structure separate from the national army."
+          },
+          {
+            "title": "Israel",
+            "body": "Its forces have sought to push Hezbollah away from the border and enable displaced residents to return."
+          },
+          {
+            "title": "Lebanese state and army",
+            "body": "The government faces pressure to bring weapons under state control and deploy troops in the south."
+          },
+          {
+            "title": "UNIFIL",
+            "body": "UN peacekeepers monitor the area and liaise with the parties under a Security Council mandate."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/political-instability-lebanon"
+          },
+          {
+            "label": "UN Peacekeeping · Lebanon and the cessation of hostilities",
+            "url": "https://peacekeeping.un.org/en/news/security-council-extends-unifils-mandate-resolution-2790-2025"
+          }
+        ]
+      }
     },
     {
       "id": "red-sea",
@@ -437,44 +1473,138 @@
       "countries": [
         "YE"
       ],
-      "lat": 13.0,
+      "lat": 13,
       "lng": 42.5,
       "severity": "HIGH",
       "kind": "TERRORISM",
       "status": "ACTIVE",
       "start": "2023-11-19",
-      "summary": "Houthi attacks on commercial shipping in the Red Sea and Gulf of Aden. US and UK military operations against Houthi positions in Yemen in response. Major disruption to global trade.",
+      "summary": "Attacks on merchant ships off Yemen turned the war in Gaza into a risk for one of the world’s major trade corridors. The maritime campaign has a different geographic footprint from Yemen’s internal war.",
       "terms": [
         "red sea",
         "houthi",
         "houthis",
         "bab el-mandeb"
-      ]
+      ],
+      "guide": {
+        "origins": "The Houthis used their control of Yemen’s western coastline to put pressure on shipping. They described the campaign as support for Palestinians in Gaza. Vessels with no clear Israeli connection were also struck, prompting civilian shipping companies to reroute.",
+        "impact": "Seafarers face death, injury and detention. Diverting around southern Africa adds sailing time and fuel costs. Fewer transits through Suez reduce canal revenue for Egypt, effects that a Yemen-only economic series cannot capture.",
+        "timeline": [
+          {
+            "title": "2014–15",
+            "body": "The Houthis seized Sanaa and secured influence over much of Yemen’s Red Sea coast."
+          },
+          {
+            "title": "Nov 2023",
+            "body": "Houthi forces seized the commercial vessel Galaxy Leader and detained its crew."
+          },
+          {
+            "title": "Dec 2023",
+            "body": "The United States announced a multinational maritime protection effort."
+          },
+          {
+            "title": "2024",
+            "body": "US and UK forces struck targets in Yemen. Shipping diversions around the Cape of Good Hope increased."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Houthis (Ansar Allah)",
+            "body": "The movement in Yemen claimed attacks on vessels using the Red Sea and Gulf of Aden."
+          },
+          {
+            "title": "US, UK and naval partners",
+            "body": "Navies have intercepted attacks and escorted ships. The US and UK also launched strikes ashore."
+          },
+          {
+            "title": "Merchant crews and carriers",
+            "body": "Civilian crews bear the immediate risk. Operators decide whether to delay, divert or continue voyages."
+          }
+        ],
+        "sources": [
+          {
+            "label": "International Maritime Organization · Incident records",
+            "url": "https://wwwcdn.imo.org/localresources/en/MediaCentre/HotTopics/Documents/Red%20Sea/Red%20Sea%20Incidents%20-%208%20May%202024.pdf"
+          },
+          {
+            "label": "UN Trade and Development · Shipping costs",
+            "url": "https://unctad.org/system/files/official-document/rmt2025ch3_en.pdf"
+          }
+        ]
+      }
     },
     {
       "id": "west-africa",
       "name": "West Africa Coups & Instability",
       "region": "Africa",
       "countries": [
+        "ML",
         "GN",
         "TD",
-        "GA",
-        "NE"
+        "BF",
+        "NE",
+        "GA"
       ],
-      "lat": 9.0,
-      "lng": 2.0,
+      "lat": 9,
+      "lng": 2,
       "severity": "HIGH",
       "kind": "COUP",
       "status": "ACTIVE",
       "start": "2020-09-05",
-      "summary": "Series of military coups across West Africa (Guinea, Mali, Burkina Faso, Niger, Gabon, Chad). Departure of French forces, growing Russian/Wagner influence, democratic backsliding.",
+      "summary": "A series of military takeovers across West and Central Africa disrupted transfers of political power. These were separate national crises with different causes and transition paths.",
       "terms": [
         "ecowas",
         "guinea coup",
         "chad coup",
         "gabon coup",
         "niger coup"
-      ]
+      ],
+      "guide": {
+        "origins": "Military leaders in the central Sahel cited governments’ failure to contain insurgencies. In Guinea and Gabon, contentious elections and disputes about presidential power were central. In Chad, the military managed a succession after the president’s death.",
+        "impact": "Suspended constitutions, restrictions on opposition and changing election timetables affect who can participate in government. Regional sanctions and border closures have also disrupted livelihoods.",
+        "timeline": [
+          {
+            "title": "2020–21",
+            "body": "Soldiers removed Mali’s president. Another takeover shifted power within the transition."
+          },
+          {
+            "title": "2021",
+            "body": "A military council took power in Chad after Idriss Déby’s death. Soldiers ousted Guinea’s president in September."
+          },
+          {
+            "title": "2022",
+            "body": "Burkina Faso experienced two military coups in one year."
+          },
+          {
+            "title": "2023",
+            "body": "Officers overthrew Niger’s president in July. Soldiers took power in Gabon after disputed election results in August."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Military councils",
+            "body": "National commanders assumed political authority and set different timetables for civilian government."
+          },
+          {
+            "title": "Civilian parties and civic groups",
+            "body": "Some welcomed an end to existing governments. Others organized for constitutional rule and credible elections."
+          },
+          {
+            "title": "ECOWAS and the African Union",
+            "body": "Regional institutions have used mediation, suspensions and sanctions. Their memberships and mandates differ."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Africa Center · Niger’s coup",
+            "url": "https://africacenter.org/spotlight/attempted-coup-in-niger-an-explainer/"
+          },
+          {
+            "label": "Institute for Security Studies · Military takeovers",
+            "url": "https://issafrica.org/pscreport/psc-insights/tackling-democratic-subversions-is-the-pathway-to-preventing-coups-in-africa"
+          }
+        ]
+      }
     },
     {
       "id": "south-china-sea",
@@ -484,18 +1614,68 @@
         "PH",
         "CN"
       ],
-      "lat": 11.0,
-      "lng": 117.0,
+      "lat": 11,
+      "lng": 117,
       "severity": "MEDIUM",
       "kind": "BORDER_DISPUTE",
       "status": "ACTIVE",
       "start": "2012-04-10",
-      "summary": "Escalating confrontations between Philippine and Chinese vessels in the South China Sea, particularly around Second Thomas Shoal and Scarborough Shoal. Water cannon incidents and collisions.",
+      "summary": "China and the Philippines contest access to fishing grounds, reefs and waters in the South China Sea. Coast guard confrontations risk drawing in other states even without a declaration of war.",
       "terms": [
         "south china sea",
         "scarborough shoal",
         "second thomas shoal"
-      ]
+      ],
+      "guide": {
+        "origins": "China asserts extensive maritime claims. The Philippines bases its maritime rights on the UN Convention on the Law of the Sea. Maritime entitlements and sovereignty over land features are separate legal questions, and a 2016 ruling addressed only some issues.",
+        "impact": "Fishers risk losing access to familiar grounds. Repeated incidents around resupply trips have injured personnel and raised insurance and diplomatic concerns. A confrontation could test the US–Philippines defense treaty.",
+        "timeline": [
+          {
+            "title": "1999",
+            "body": "The Philippines grounded the BRP Sierra Madre on Second Thomas Shoal to maintain a presence."
+          },
+          {
+            "title": "2012",
+            "body": "A standoff at Scarborough Shoal changed effective control of access."
+          },
+          {
+            "title": "2013",
+            "body": "The Philippines began arbitration under the law of the sea convention."
+          },
+          {
+            "title": "2016",
+            "body": "A tribunal rejected a legal basis for Chinese historic rights beyond the convention’s limits. It did not decide sovereignty over islands."
+          },
+          {
+            "title": "2024",
+            "body": "Confrontations during Philippine resupply missions included collisions and water cannon use."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Philippines",
+            "body": "Manila seeks to maintain its outposts and exercise fishing and resource rights in its exclusive economic zone."
+          },
+          {
+            "title": "China",
+            "body": "Beijing deploys coast guard and other vessels to enforce its claims and rejects the arbitration ruling."
+          },
+          {
+            "title": "United States",
+            "body": "A treaty ally of the Philippines, it conducts patrols and supports maritime security cooperation."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Council on Foreign Relations · Background and developments",
+            "url": "https://www.cfr.org/global-conflict-tracker/conflict/territorial-disputes-south-china-sea"
+          },
+          {
+            "label": "Permanent Court of Arbitration · 2016 award",
+            "url": "https://pca-cpa.org/en/cases/7/"
+          }
+        ]
+      }
     },
     {
       "id": "colombia",
@@ -510,13 +1690,71 @@
       "kind": "CIVIL_UNREST",
       "status": "ACTIVE",
       "start": "1964-05-27",
-      "summary": "Ongoing violence involving ELN, FARC dissidents, and criminal organizations despite 2016 peace deal. Total Peace policy negotiations ongoing with mixed results.",
+      "summary": "The 2016 agreement ended the Colombian government’s war with the main FARC organization. Other groups competed for influence in rural areas that former guerrilla units left behind.",
       "terms": [
         "colombia",
         "colombian",
         "farc",
         "eln"
-      ]
+      ],
+      "guide": {
+        "origins": "Unequal land ownership and limited state presence helped sustain the original insurgencies. Where civilian institutions were slow to arrive after demobilization, armed groups competed to control coca production, mining, transport routes and local governance.",
+        "impact": "Communities can be forced to flee or confined to villages by threats and mines. Indigenous and Afro-Colombian communities, local leaders and people who laid down arms face particular risks.",
+        "timeline": [
+          {
+            "title": "1964",
+            "body": "The FARC and the ELN emerged as separate guerrilla movements."
+          },
+          {
+            "title": "2016",
+            "body": "The government and FARC signed a revised peace accord covering disarmament, rural reform and victims’ rights."
+          },
+          {
+            "title": "2017",
+            "body": "UN monitors verified the handover of FARC weapons as former fighters entered civilian life."
+          },
+          {
+            "title": "2019",
+            "body": "A group of former commanders announced a return to arms. Many former combatants remained in the peace process."
+          },
+          {
+            "title": "2025",
+            "body": "The ICRC reported severe humanitarian consequences from armed confrontations and restrictions on movement."
+          }
+        ],
+        "parties": [
+          {
+            "title": "Colombian state",
+            "body": "National agencies implement the peace accord while security forces confront armed groups."
+          },
+          {
+            "title": "National Liberation Army (ELN)",
+            "body": "A separate guerrilla movement outside the 2016 FARC accord."
+          },
+          {
+            "title": "FARC dissident factions",
+            "body": "These include units that rejected demobilization and groups that later rearmed. Their commands and objectives differ."
+          },
+          {
+            "title": "Gulf Clan",
+            "body": "Also known as the AGC, this organization competes for control of illicit markets and territory."
+          }
+        ],
+        "sources": [
+          {
+            "label": "International Crisis Group · Armed groups after the accord",
+            "url": "https://www.crisisgroup.org/sites/default/files/063-colombias-armed-groups-battle-for-the-spoils-of-peace_0.pdf"
+          },
+          {
+            "label": "UN Verification Mission · Reintegration",
+            "url": "https://colombia.unmissions.org/en/node/16269"
+          },
+          {
+            "label": "ICRC · Effects on civilians",
+            "url": "https://www.icrc.org/en/article/humanitarian-cost-non-compliance-ihl-colombia-0"
+          }
+        ]
+      }
     }
   ]
 }

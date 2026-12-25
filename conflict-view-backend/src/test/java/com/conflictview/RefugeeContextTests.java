@@ -33,6 +33,14 @@ class RefugeeContextTests {
                 .isInstanceOf(IOException.class);
     }
 
+    @Test
+    void distinguishesInternalDisplacementFromRefugees() throws Exception {
+        var data = new String(response("11"), StandardCharsets.UTF_8)
+                .replace("SM.POP.RHCR.EO", "SM.POP.IDPC").getBytes(StandardCharsets.UTF_8);
+        assertThat(reader.parseCounts(data, "SM.POP.IDPC").getFirst().count()).isEqualTo(11);
+        assertThatThrownBy(() -> reader.parse(data)).isInstanceOf(IOException.class);
+    }
+
     private byte[] response(String value) {
         return """
                 [{"pages":1,"total":4},[

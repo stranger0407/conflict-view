@@ -4,6 +4,12 @@ A React and Spring Boot dashboard for exploring a reference map of conflicts alo
 
 [Architecture and design decisions](ARCHITECTURE.md)
 
+## Read a conflict guide
+
+Open a map marker or use the guide index. Search by location, region, named party or milestone year. For example, **RSF 2023** opens the path to Sudan. Use the link button to copy a permanent fragment URL such as [the Sudan guide](http://127.0.0.1:8091/#/conflict/sudan). Back, Forward and Escape work in the reader.
+
+Each of the 24 guides contains a summary, background, consequences for civilians, selected actors and milestones, country indicators, reporting and links to further reading. A locator represents the approximate region. Dates in the timeline belong to specific events. The date beside the severity describes the original catalog rating. The chronology is selective and updated manually. Readers should use dated reports and primary sources for later developments.
+
 ## Run locally
 
 Requires JDK 21, Maven 3.9 and Node.js 22.14+ or 24 with npm. Run these commands from the repository root.
@@ -57,6 +63,7 @@ Set `CHROMIUM_PATH` to a compatible installed browser executable to skip the bro
 | `/actuator/health` | API availability, number of cases, successful feeds and reports |
 | `/api/v1/snapshot` | Catalog, reports, last check and success timestamps, feed counts and an ETag |
 | `/api/v1/refugees` | Two latest available annual UNHCR observations per origin, with separate refresh timestamps |
+| `/api/v1/displacement` | Annual internal displacement observations from UNHCR and IDMC via the World Bank |
 | `/api/v1/indicators` | Separate mortality and economy series with observation years, last checks and successful refresh timestamps |
 
 ### Conflict and economic indicators
@@ -68,7 +75,9 @@ Open Analytics to compare locations in the filtered cases. Select a year or sort
 
 A country listed as a party to a conflict can experience little fighting within its own borders. National indicators cannot measure the severity of one case, establish causation or describe current safety conditions. The map retains its dated catalog classifications.
 
-### Refugee figures
+### Displacement figures
+
+[People displaced internally](https://data.worldbank.org/indicator/SM.POP.IDPC) remain within their country or territory. This annual World Bank series draws on UNHCR and the Internal Displacement Monitoring Centre. Never sum it with refugee observations to infer a conflict total. Reporting years, coverage and causes can differ.
 
 Case details load [UNHCR refugee statistics via World Bank](https://data.worldbank.org/indicator/SM.POP.RHCR.EO) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Figures cover all causes for each country or territory of origin. Each observation shows its own year. The service checks daily and retries hourly on failure, retaining the previous successful response. Missing observations stay unavailable. Setting `RSS_ENABLED=false` disables all external collections.
 
@@ -76,7 +85,7 @@ While visible, the dashboard requests a new news snapshot every five minutes aft
 
 The first response can arrive before the initial feed refresh. The API reads eight public RSS feeds from four publishers every 15 minutes by default. A feed is reachable when the fetch and parsing succeed, even if no headlines match. Set `PORT` for the HTTP port, `RSS_ENABLED` for feed collection and `CONFLICTVIEW_FEEDS_INTERVAL` for the ISO 8601 refresh interval.
 
-The 24 profiles, historical status, start dates and severity tiers are derived from the original ConflictView SQL catalog. They have not been independently verified or updated to the present day. Map markers represent broad locations, not incident coordinates. Reports are matched by headline terms, so some matches may be incomplete or irrelevant. Open original publisher links for context. Headlines expire after seven days and the in-memory cache holds at most 400 items. Restarting the API rebuilds the feed from available sources. Bookmarks stay in this browser.
+The case list, status, reference dates and severity tiers come from the original ConflictView SQL catalog. The editorial summaries and selected chronologies draw on the sources listed within each guide. They are background material, and the historical tiers have not been reassessed. Map markers represent broad locations, not incident coordinates. Reports are matched by headline terms, so some matches may be incomplete or irrelevant. Open original publisher links for context. Headlines expire after seven days and the in-memory cache holds at most 400 items. Restarting the API rebuilds the feed from available sources. Bookmarks stay in this browser.
 
 The former Angular UI, database-backed archive, unverified casualty totals, heuristic sentiment and trust scores, external intelligence integrations and STOMP endpoints are not part of this implementation. The SQL migrations remain available as historical reference. The new backend never executes them or changes an existing database.
 

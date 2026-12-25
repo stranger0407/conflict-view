@@ -30,6 +30,11 @@ class FeedSchedule {
         annual.economy.refreshIfDue();
     }
 
+    @Scheduled(fixedRateString = "PT1H", initialDelay = 1800)
+    void refreshDisplacement() {
+        annual.displaced.refreshIfDue();
+    }
+
     @Scheduled(fixedDelayString = "${conflictview.feeds.interval}", initialDelay = 500)
     void refresh() throws InterruptedException {
         monitor.refresh();

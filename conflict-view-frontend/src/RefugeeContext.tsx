@@ -9,7 +9,8 @@ const schema = z.object({
     z.object({
       country: z.string().regex(/^[A-Z]{2}$/),
       year: z.number().int().min(1000).max(2999),
-      refugees: z.number().int().nonnegative(),
+      refugees: z.number().int().nonnegative().optional(),
+      count: z.number().int().nonnegative().optional(),
     }),
   ),
 })
@@ -17,7 +18,15 @@ const schema = z.object({
 const names = new Intl.DisplayNames(['en'], { type: 'region' })
 const counts = new Intl.NumberFormat('en-US')
 
-export function RefugeeContext({ countries }: { countries: string[] }) {
+export function RefugeeContext({
+  countries,
+  internal = false,
+}: {
+  countries: string[]
+  internal?: boolean
+}) {
+  const title = internal ? 'Internally displaced people' : 'Refugees by origin'
+  const field = internal ? 'count' : 'refugees'
   const [data, setData] = useState<z.infer<typeof schema> | null>()
   useEffect(() => {
     const controller = new AbortController()
@@ -25,9 +34,12 @@ export function RefugeeContext({ countries }: { countries: string[] }) {
     let active = true
     async function load() {
       try {
-        const response = await fetch('/api/v1/refugees', { signal: controller.signal })
+        const response = await fetch(internal ? '/api/v1/displacement' : '/api/v1/refugees', {
+          signal: controller.signal,
+        })
         if (!response.ok) throw Error('Annual data unavailable')
         const snapshot = schema.parse(await response.json())
+        if (snapshot.observations.some((row) => row[field] === undefined)) throw Error('Missing count')
         if (active) setData(snapshot)
       } catch {
         if (active) setData(null)
@@ -41,16 +53,17 @@ export function RefugeeContext({ countries }: { countries: string[] }) {
       window.clearTimeout(timeout)
       controller.abort()
     }
-  }, [])
+  }, [internal, field])
 
   return (
-    <section className="refugees" aria-label="Refugees by origin">
-      <h3>Refugees by origin</h3>
+    <section className="refugees" aria-label={title}>
+      <h3>{title}</h3>
       {data?.lastSuccess ? (
         <>
           <p className="note">
-            Annual totals under UNHCR’s mandate, across all causes. These figures cover the entire
-            country or territory.
+            {internal
+              ? 'People forced from home who remain inside their country or territory.'
+              : 'People outside their country or territory of origin under UNHCR’s refugee mandate. Separate mandates, including UNRWA, are excluded.'}
           </p>
           {countries.map((code) => {
             const [latest, prior] = data.observations
@@ -62,11 +75,11 @@ export function RefugeeContext({ countries }: { countries: string[] }) {
                 {latest ? (
                   <div>
                     <strong>
-                      {counts.format(latest.refugees)} <small>in {latest.year}</small>
+                      {counts.format(latest[field]!)} <small>in {latest.year}</small>
                     </strong>
                     {prior && (
                       <small>
-                        {counts.format(prior.refugees)} in {prior.year}
+                        {counts.format(prior[field]!)} in {prior.year}
                       </small>
                     )}
                   </div>
@@ -87,11 +100,11 @@ export function RefugeeContext({ countries }: { countries: string[] }) {
       )}
       <div className="credit">
         <a
-          href="https://data.worldbank.org/indicator/SM.POP.RHCR.EO"
+          href={'https://data.worldbank.org/indicator/' + (internal ? 'SM.POP.IDPC' : 'SM.POP.RHCR.EO')}
           target="_blank"
           rel="noopener noreferrer"
         >
-          UNHCR via World Bank
+          {internal ? 'UNHCR & IDMC' : 'UNHCR'} via World Bank
         </a>
         <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
           CC BY 4.0

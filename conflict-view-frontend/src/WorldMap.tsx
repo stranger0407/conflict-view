@@ -16,6 +16,24 @@ const path = geoPath(project)
 const topology = geography as unknown as Topology
 const land = path(feature(topology, topology.objects.countries))
 const grid = path(geoGraticule10())
+export function Locator({ item }: { item: Conflict }) {
+  const [x, y] = project([item.lng, item.lat])!
+  return (
+    <svg
+      aria-hidden="true"
+      className="locator"
+      viewBox={[x - 105, y - 60, 210, 120].join(' ')}
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <path d={grid ?? ''} stroke="#355468" strokeWidth=".25" fill="none" />
+      <path d={land ?? ''} stroke="#608292" strokeWidth=".28" fill="#234456" />
+      <circle cx={x} cy={y} r="14" stroke="#64e6cd" strokeWidth=".5" fill="#42ebcc25" />
+      <circle cx={x} cy={y} r="7" fill="#42ebcc45" />
+      <circle cx={x} cy={y} r="3.3" fill="#69fbe2" stroke="#102a38" strokeWidth="1" />
+    </svg>
+  )
+}
+
 const regions = [
   ['NORTH AMERICA', -104, 48],
   ['SOUTH AMERICA', -57, -14],

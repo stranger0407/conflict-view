@@ -56,3 +56,21 @@ test('runtime validation rejects unsafe report links', () => {
       .success,
   )
 })
+
+test('every profile has a chronology, parties and independent source links', () => {
+  for (const { guide } of catalog.cases) {
+    assert.ok(guide.timeline.length >= 4)
+    assert.ok(guide.parties.length >= 3)
+    assert.ok(new Set(guide.sources.map((s) => new URL(s.url).host)).size >= 2)
+    const dates = guide.timeline.map((entry) => Number(entry.title.match(/[0-9]{4}/)[0]))
+    assert.deepEqual(
+      dates,
+      [...dates].sort((a, b) => a - b),
+    )
+  }
+  const matches = filterCases(catalog.cases, { ...initialFilters, query: 'RSF 2023' }, [])
+  assert.deepEqual(
+    matches.map((c) => c.id),
+    ['sudan'],
+  )
+})

@@ -1,7 +1,6 @@
 import { Indicators } from './Indicators'
-import { RefugeeContext } from './RefugeeContext'
-import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Bookmark, ChevronDown, X } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { date, label, levels, reportsFor, type Conflict, type Report } from './model'
 
 export function Reports({ reports, limit = 8 }: { reports: Report[]; limit?: number }) {
@@ -27,88 +26,6 @@ export function Reports({ reports, limit = 8 }: { reports: Report[]; limit?: num
         </button>
       )}
     </div>
-  )
-}
-
-export function Details({
-  item,
-  reports,
-  saved,
-  toggle,
-  close,
-  asOf,
-}: {
-  item: Conflict
-  reports: Report[]
-  saved: boolean
-  toggle: () => void
-  close: () => void
-  asOf: string
-}) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const panel = dialog.current!
-    panel.showModal()
-    return () => panel.close()
-  }, [])
-  return (
-    <dialog
-      ref={dialog}
-      aria-labelledby="case-title"
-      onClose={(e) => {
-        if (!e.currentTarget.open) close()
-      }}
-      onClick={(e) => {
-        if (e.target === dialog.current) dialog.current.close()
-      }}
-    >
-      <div className="detail">
-        <div className="row">
-          <span className="kicker">
-            {item.region} / {item.countries.join(' · ')}
-          </span>
-          <button className="icon" aria-label="Close case" onClick={() => dialog.current?.close()}>
-            <X />
-          </button>
-        </div>
-        <h2 id="case-title">{item.name}</h2>
-        <div className="row">
-          <span className="tier">
-            <i className={item.severity} />
-            {label(item.severity)} severity
-          </span>
-          <button className="control" onClick={toggle} aria-pressed={saved}>
-            <Bookmark size={15} fill={saved ? 'currentColor' : 'none'} />
-            {saved ? 'Saved' : 'Save case'}
-          </button>
-        </div>
-        <dl>
-          <div>
-            <dt>Start date</dt>
-            <dd>{date(item.start)}</dd>
-          </div>
-          <div>
-            <dt>Classification</dt>
-            <dd>{label(item.kind)}</dd>
-          </div>
-          <div>
-            <dt>Reference status</dt>
-            <dd>{label(item.status)}</dd>
-          </div>
-        </dl>
-        <p>{item.summary}</p>
-        <p className="note">
-          Reference profile from {date(asOf)}. Locations are approximate. Status and severity are from
-          the original catalog.
-        </p>
-        <Indicators countries={item.countries} />
-        <RefugeeContext countries={item.countries} />
-        <h3>
-          Related coverage <span>{reports.length}</span>
-        </h3>
-        <Reports reports={reports} />
-      </div>
-    </dialog>
   )
 }
 

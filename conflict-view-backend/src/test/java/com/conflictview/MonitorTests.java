@@ -31,6 +31,8 @@ class MonitorTests {
     void startsOfflineAndHonorsValidators() throws Exception {
         var response = mvc.perform(get("/api/v1/snapshot")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.catalog.cases.length()").value(24))
+                .andExpect(jsonPath("$.catalog.cases[0].guide.timeline[0].title").value("1991"))
+                .andExpect(jsonPath("$.catalog.cases[0].guide.sources[0].url").isString())
                 .andExpect(jsonPath("$.feedsTotal").value(0))
                 .andExpect(jsonPath("$.reports").isEmpty()).andReturn().getResponse();
         mvc.perform(get("/api/v1/snapshot").header("If-None-Match", response.getHeader("ETag")))
@@ -38,6 +40,8 @@ class MonitorTests {
         mvc.perform(get("/api/v1/indicators")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.mortality.observations").isEmpty())
                 .andExpect(jsonPath("$.economy.observations").isEmpty());
+        mvc.perform(get("/api/v1/displacement")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.observations").isEmpty());
         mvc.perform(get("/api/v1/refugees")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.observations").isEmpty());
         mvc.perform(get("/actuator/health")).andExpect(jsonPath("$.status").value("UP"));
