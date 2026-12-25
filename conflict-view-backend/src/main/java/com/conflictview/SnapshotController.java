@@ -10,10 +10,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 class SnapshotController {
     private final Monitor monitor;
-    private final RefugeeContext refugees;
+    private final AnnualData annual;
 
-    SnapshotController(Monitor monitor, RefugeeContext refugees) {
-        this.refugees = refugees;
+    SnapshotController(Monitor monitor, AnnualData annual) {
+        this.annual = annual;
         this.monitor = monitor;
     }
 
@@ -28,10 +28,15 @@ class SnapshotController {
     }
 
     @GetMapping("/api/v1/refugees")
-    ResponseEntity<RefugeeContext.Snapshot> getRefugees() {
-        var data = refugees.snapshot();
+    ResponseEntity<DailySeries.Snapshot<WorldBankReader.Observation>> getRefugees() {
+        var data = annual.refugees.snapshot();
         var ttl = data.lastSuccess() == null ? Duration.ZERO : Duration.ofMinutes(15);
         return ResponseEntity.ok().cacheControl(CacheControl.maxAge(ttl)).body(data);
+    }
+
+    @GetMapping("/api/v1/indicators")
+    ResponseEntity<AnnualData.Indicators> getIndicators() {
+        return ResponseEntity.ok().cacheControl(CacheControl.noCache()).body(annual.indicators());
     }
 
     @GetMapping("/actuator/health")

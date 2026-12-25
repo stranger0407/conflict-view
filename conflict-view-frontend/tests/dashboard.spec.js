@@ -78,3 +78,40 @@ test('annual data is dated, scoped by origin and independent of news', async ({ 
   await expect(panel).toContainText('Annual figures unavailable')
   await expect(page.getByText('Related coverage', { exact: false })).toBeVisible()
 })
+
+test('research compares the same year and preserves gaps, zeroes and small rates', async ({ page }) => {
+  const stamp = '2026-01-04T01:00:00Z'
+  const series = (observations) => ({ lastSuccess: stamp, checkedAt: stamp, observations })
+  await page.route('**/api/v1/indicators', (route) =>
+    route.fulfill({
+      json: {
+        mortality: series([
+          { country: 'SD', metric: 'MORTALITY', year: 2025, value: 0.003 },
+          { country: 'UA', metric: 'MORTALITY', year: 2025, value: 0 },
+          { country: 'SD', metric: 'MORTALITY', year: 2024, value: 1.5 },
+        ]),
+        economy: series([
+          { country: 'SD', metric: 'GDP', year: 2024, value: -8.2 },
+          { country: 'SD', metric: 'INFLATION', year: 2025, value: 21.2 },
+        ]),
+      },
+    }),
+  )
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Analytics' }).click()
+  const panel = page.getByRole('region', { name: 'Conflict & economy' })
+  const row = panel.getByRole('row', { name: /Sudan/ })
+  await expect(row.getByRole('cell').nth(0)).toHaveText('<0.01')
+  await expect(row.getByRole('cell').nth(1)).toHaveText('—')
+  await expect(row.getByRole('cell').nth(2)).toHaveText('21.2%')
+  await panel.getByRole('button', { name: 'Deaths / 100k' }).click()
+  await expect(panel.getByRole('row').nth(1)).toContainText('Ukraine')
+  await panel.getByLabel('Indicator year').selectOption('2024')
+  await expect(row.getByRole('cell').nth(1)).toHaveText('-8.2%')
+  await panel.getByRole('button', { name: /Show all/ }).click()
+  await expect(panel.locator('tbody tr')).toHaveCount(31)
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  }
+})

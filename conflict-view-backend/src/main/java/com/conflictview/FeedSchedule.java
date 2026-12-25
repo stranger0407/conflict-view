@@ -8,16 +8,26 @@ import org.springframework.stereotype.Component;
 @ConditionalOnProperty(name = "conflictview.feeds.enabled", havingValue = "true")
 class FeedSchedule {
     private final Monitor monitor;
-    private final RefugeeContext refugees;
+    private final AnnualData annual;
 
-    FeedSchedule(Monitor monitor, RefugeeContext refugees) {
-        this.refugees = refugees;
+    FeedSchedule(Monitor monitor, AnnualData annual) {
+        this.annual = annual;
         this.monitor = monitor;
     }
 
-    @Scheduled(fixedDelayString = "PT1H", initialDelay = 1200)
+    @Scheduled(fixedRateString = "PT1H", initialDelay = 1200)
     void refreshRefugees() {
-        refugees.refreshIfDue();
+        annual.refugees.refreshIfDue();
+    }
+
+    @Scheduled(fixedRateString = "PT1H", initialDelay = 1300)
+    void refreshMortality() {
+        annual.mortality.refreshIfDue();
+    }
+
+    @Scheduled(fixedRateString = "PT1H", initialDelay = 1400)
+    void refreshEconomy() {
+        annual.economy.refreshIfDue();
     }
 
     @Scheduled(fixedDelayString = "${conflictview.feeds.interval}", initialDelay = 500)

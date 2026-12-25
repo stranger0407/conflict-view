@@ -130,11 +130,11 @@ export default function App() {
                 ? 'Global overview'
                 : page === 'Briefing'
                   ? 'News briefing'
-                  : 'Coverage analytics'}
+                  : 'Conflict analytics'}
             </h1>
             <p className="subtitle">
               {data?.lastSuccess
-                ? 'Last successful sync · ' + date(data.lastSuccess, true)
+                ? 'News last synced · ' + date(data.lastSuccess, true)
                 : 'Reference catalog · ' + date(catalog.asOf)}
             </p>
           </div>
@@ -336,6 +336,11 @@ export default function App() {
               Case details show annual refugee totals by origin from UNHCR via the World Bank. The
               service checks these once a day. Counts include all causes and cannot be attributed to a
               specific conflict.
+            </p>
+            <p>
+              Analytics compares annual UCDP estimates by location with real GDP growth and consumer
+              price inflation. The selected year applies to all three measures. These country indicators
+              do not change the reference tiers on the map.
             </p>
           </details>
           <span>

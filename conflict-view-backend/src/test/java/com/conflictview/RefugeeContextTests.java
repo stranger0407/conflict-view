@@ -51,14 +51,14 @@ class RefugeeContextTests {
         var start = Instant.parse("2026-01-01T00:00:00Z");
         when(clock.instant()).thenReturn(start);
         when(source.fetch()).thenReturn(rows).thenThrow(new IOException()).thenReturn(rows);
-        var context = new RefugeeContext(clock, source);
+        var context = new DailySeries<>("refugees", clock, source::fetch);
         context.refreshIfDue();
         context.refreshIfDue();
         verify(source, times(1)).fetch();
         var tomorrow = start.plus(Duration.ofDays(1));
         when(clock.instant()).thenReturn(tomorrow);
         context.refreshIfDue();
-        assertThat(context.snapshot()).isEqualTo(new RefugeeContext.Snapshot(tomorrow, start, rows));
+        assertThat(context.snapshot()).isEqualTo(new DailySeries.Snapshot<>(tomorrow, start, rows));
         context.refreshIfDue();
         assertThat(context.snapshot().lastSuccess()).isEqualTo(tomorrow);
     }

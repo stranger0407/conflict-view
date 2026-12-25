@@ -14,7 +14,7 @@ The overview puts an interactive world map beside a searchable conflict index. A
 
 ## Annual context
 
-The World Bank adapter fetches the UNHCR origin indicator independently of news. It validates the response before replacing the in-memory cache, discards aggregate regions and retains only origins present in the catalog. Case dialogs load this endpoint on demand. A provider outage leaves the map and news usable. Neither yearly totals nor changes between years alter severity.
+AnnualData maintains independent daily caches for UCDP mortality via Our World in Data, World Bank economic series and UNHCR origins. Spring schedules hourly checks and skips sources that succeeded within 24 hours. A failed request preserves the previous successful observations and marks that series stale. The research feeds use ISO 3166-1 alpha-3 codes, mapped to catalog alpha-2 codes. Analytics and case panels compare a single observation year with no carry-forward. The refugee panel keeps separate years for each origin. Each adapter validates its response before replacing the cache and keeps only locations in the catalog. Case dialogs load this endpoint on demand. A provider outage leaves the map and news usable. Neither yearly totals nor changes between years alter severity.
 
 ## Editorial decisions
 

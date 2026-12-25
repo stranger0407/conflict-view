@@ -9,7 +9,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-import javax.net.ssl.HttpsURLConnection;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -27,22 +26,7 @@ class WorldBankReader {
     }
 
     List<Observation> fetch() throws IOException {
-        var connection = (HttpsURLConnection) ENDPOINT.toURL().openConnection();
-        connection.setConnectTimeout(5000);
-        connection.setReadTimeout(10000);
-        connection.setInstanceFollowRedirects(false);
-        connection.setRequestProperty("Accept", "application/json");
-        connection.setRequestProperty("User-Agent", "ConflictView/2.0 (+https://github.com/stranger0407/conflict-view)");
-        try {
-            if (connection.getResponseCode() != 200) throw new IOException("Unexpected World Bank status");
-            try (var body = connection.getInputStream()) {
-                byte[] bytes = body.readNBytes(1_000_001);
-                if (bytes.length > 1_000_000) throw new IOException("World Bank size limit");
-                return parse(bytes);
-            }
-        } finally {
-            connection.disconnect();
-        }
+        return parse(IndicatorHttp.get(ENDPOINT, "application/json"));
     }
 
     List<Observation> parse(byte[] bytes) throws IOException {

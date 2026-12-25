@@ -57,8 +57,20 @@ Set `CHROMIUM_PATH` to a compatible installed browser executable to skip the bro
 | `/actuator/health` | API availability, number of cases, successful feeds and reports |
 | `/api/v1/snapshot` | Catalog, reports, last check and success timestamps, feed counts and an ETag |
 | `/api/v1/refugees` | Two latest available annual UNHCR observations per origin, with separate refresh timestamps |
+| `/api/v1/indicators` | Separate mortality and economy series with observation years, last checks and successful refresh timestamps |
 
-Case details load [UNHCR refugee statistics via World Bank](https://data.worldbank.org/indicator/SM.POP.RHCR.EO) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Figures cover all causes for each country or territory of origin. Each observation shows its own year. The service checks daily and retries hourly on failure, retaining the previous successful response. Missing observations stay unavailable. Setting `RSS_ENABLED=false` disables both external collections.
+### Conflict and economic indicators
+
+Open Analytics to compare locations in the filtered cases. Select a year or sort a numeric column. Case details limit the comparison to locations in that profile. The dashboard shows the latest five available years. Missing values display as a dash (—) and a published zero stays zero.
+
+- [Conflict deaths per 100,000](https://ourworldindata.org/grapher/death-rate-in-armed-conflicts) use Uppsala Conflict Data Program best estimates for civilian and combatant deaths by location, processed by Our World in Data with geoBoundaries and population estimates. The figures include one-sided violence and exclude indirect mortality. Estimates can be incomplete or revised.
+- [Real GDP growth](https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG) measures annual percentage change in inflation-adjusted output. [Consumer price inflation](https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG) measures annual percentage change in consumer prices. Both come from World Development Indicators, with CPI data from IMF International Financial Statistics ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+A country listed as a party to a conflict can experience little fighting within its own borders. National indicators cannot measure the severity of one case, establish causation or describe current safety conditions. The map retains its dated catalog classifications.
+
+### Refugee figures
+
+Case details load [UNHCR refugee statistics via World Bank](https://data.worldbank.org/indicator/SM.POP.RHCR.EO) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Figures cover all causes for each country or territory of origin. Each observation shows its own year. The service checks daily and retries hourly on failure, retaining the previous successful response. Missing observations stay unavailable. Setting `RSS_ENABLED=false` disables all external collections.
 
 While visible, the dashboard requests a new news snapshot every five minutes after startup. The reload button requests the cached snapshot without forcing new publisher requests.
 

@@ -1030,3 +1030,144 @@ dd {
   color: var(--accent);
   text-underline-offset: 3px;
 }
+
+.indicators {
+  grid-column: 1/-1;
+  container-type: inline-size;
+  padding: 20px 24px;
+}
+.detail .indicators {
+  margin-top: 20px;
+  padding: 16px;
+  background: #0c1823;
+}
+.indicators .study-head {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.study-head h3 {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.indicators .note {
+  line-height: 1.6;
+}
+.indicators .credit {
+  display: flex;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.indicators table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.indicators th,
+.indicators td {
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.indicators th:first-child {
+  text-align: left;
+}
+.indicators thead th {
+  color: var(--muted);
+  font-size: 12px;
+}
+.indicators th button {
+  margin-left: auto;
+  gap: 6px;
+  min-height: 28px;
+}
+.indicators th button:hover,
+.indicators th[aria-sort='ascending'],
+.indicators th[aria-sort='descending'] {
+  color: var(--accent);
+}
+.indicators td {
+  width: 22%;
+}
+.indicators td:nth-child(2) {
+  width: 30%;
+  color: var(--gold);
+}
+.indicators tbody tr:hover {
+  background: var(--soft);
+}
+.indicators .meter {
+  display: inline-block;
+  width: calc(100% - 86px);
+  height: 5px;
+  border-radius: 4px;
+  background: var(--line);
+  vertical-align: middle;
+}
+.indicators .meter i {
+  background: var(--gold);
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.meter + span {
+  display: inline-block;
+  min-width: 80px;
+}
+.indicators .more {
+  margin-top: 14px;
+}
+@container (max-width:640px) {
+  .indicators table,
+  .indicators tbody,
+  .indicators thead {
+    display: block;
+  }
+  .indicators thead tr {
+    display: flex;
+    gap: 4px 12px;
+    flex-wrap: wrap;
+  }
+  .indicators thead th {
+    border: 0;
+    padding: 0;
+  }
+  .indicators thead th:first-child,
+  .indicators .meter {
+    display: none;
+  }
+  .indicators tbody tr {
+    display: grid;
+    gap: 7px;
+    border-block-start: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .indicators tbody th,
+  .indicators tbody td,
+  .indicators tbody td:nth-child(2) {
+    border: 0;
+    padding: 0;
+    width: 100%;
+  }
+  .indicators tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .indicators td::before {
+    content: attr(data-label);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .indicators tbody th {
+    color: var(--ink);
+  }
+}
+@media (max-width: 620px) {
+  .indicators {
+    padding: 14px;
+  }
+}

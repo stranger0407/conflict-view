@@ -1,3 +1,4 @@
+import { Indicators } from './Indicators'
 import { RefugeeContext } from './RefugeeContext'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Bookmark, ChevronDown, X } from 'lucide-react'
@@ -100,6 +101,7 @@ export function Details({
           Reference profile from {date(asOf)}. Locations are approximate. Status and severity are from
           the original catalog.
         </p>
+        <Indicators countries={item.countries} />
         <RefugeeContext countries={item.countries} />
         <h3>
           Related coverage <span>{reports.length}</span>
@@ -140,6 +142,7 @@ function counts(values: string[]) {
 export function Analytics({ cases, reports }: { cases: Conflict[]; reports: Report[] }) {
   return (
     <section className="analytics">
+      <Indicators countries={cases.flatMap((item) => item.countries)} />
       <Bars title="Cases by region" rows={counts(cases.map((c) => c.region))} />
       <Bars
         title="Reference severity"
