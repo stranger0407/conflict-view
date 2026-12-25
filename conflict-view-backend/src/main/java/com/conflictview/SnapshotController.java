@@ -10,8 +10,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 class SnapshotController {
     private final Monitor monitor;
+    private final RefugeeContext refugees;
 
-    SnapshotController(Monitor monitor) {
+    SnapshotController(Monitor monitor, RefugeeContext refugees) {
+        this.refugees = refugees;
         this.monitor = monitor;
     }
 
@@ -23,6 +25,13 @@ class SnapshotController {
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(Duration.ofSeconds(10)).mustRevalidate())
                 .eTag("W/\"" + revision + "\"").body(snapshot);
+    }
+
+    @GetMapping("/api/v1/refugees")
+    ResponseEntity<RefugeeContext.Snapshot> getRefugees() {
+        var data = refugees.snapshot();
+        var ttl = data.lastSuccess() == null ? Duration.ZERO : Duration.ofMinutes(15);
+        return ResponseEntity.ok().cacheControl(CacheControl.maxAge(ttl)).body(data);
     }
 
     @GetMapping("/actuator/health")

@@ -49,7 +49,7 @@ export default function App() {
   const related = reportsFor(reports, cases)
   const sources = [...new Set(reports.map((r) => r.source))].sort()
   const filtered = Object.values(filters).some(Boolean)
-  const healthy = !failed && data && data.feedsOnline > 0
+  const healthy = !failed && data && data.feedsOnline > 0 && data.feedsOnline === data.feedsTotal
   const status = failed
     ? 'Offline'
     : data?.feedsTotal === 0
@@ -58,7 +58,7 @@ export default function App() {
         ? 'Connecting'
         : data.feedsOnline === 0
           ? 'Feeds unavailable'
-          : 'Feeds connected'
+          : data.feedsOnline + '/' + data.feedsTotal + ' feeds online'
 
   function toggle(id: string) {
     const next = saved.includes(id) ? saved.filter((v) => v !== id) : [...saved, id]
@@ -331,6 +331,11 @@ export default function App() {
               France 24. Reports are matched by headline keywords, deduplicated by URL and kept for up to
               seven days. Relevance is approximate. A match does not verify an event. Open the original
               story for context.
+            </p>
+            <p>
+              Case details show annual refugee totals by origin from UNHCR via the World Bank. The
+              service checks these once a day. Counts include all causes and cannot be attributed to a
+              specific conflict.
             </p>
           </details>
           <span>

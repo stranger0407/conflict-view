@@ -35,6 +35,8 @@ class MonitorTests {
                 .andExpect(jsonPath("$.reports").isEmpty()).andReturn().getResponse();
         mvc.perform(get("/api/v1/snapshot").header("If-None-Match", response.getHeader("ETag")))
                 .andExpect(status().isNotModified());
+        mvc.perform(get("/api/v1/refugees")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.observations").isEmpty());
         mvc.perform(get("/actuator/health")).andExpect(jsonPath("$.status").value("UP"));
     }
 

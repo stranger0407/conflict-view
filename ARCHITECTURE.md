@@ -12,6 +12,10 @@ The overview puts an interactive world map beside a searchable conflict index. A
 4. React, TypeScript and Vite render the same snapshot contract. The world geometry ships locally. The frontend can start from the bundled reference catalog during backend cold starts and retries automatically. Each source is linked and reports are distinguished from verified events. The browser stores only saved case identifiers.
 5. The Maven bundle profile embeds the Vite build in the Spring Boot JAR so the UI and API can run on a single origin. During local development Vite proxies /api to Spring Boot. Separate hosting requires a reverse proxy for /api or an equivalent routing rule.
 
+## Annual context
+
+The World Bank adapter fetches the UNHCR origin indicator independently of news. It validates the response before replacing the in-memory cache, discards aggregate regions and retains only origins present in the catalog. Case dialogs load this endpoint on demand. A provider outage leaves the map and news usable. Neither yearly totals nor changes between years alter severity.
+
 ## Editorial decisions
 
 Display publication times and attribution. Do not claim that a news count measures casualties, danger or truth. A headline can match several cases. Names, severity and start dates follow the existing reference set. Show missing coverage and stale data explicitly. No unverified casualty estimates, fabricated headlines, sentiment scores or invented reliability percentages.

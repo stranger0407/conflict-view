@@ -47,3 +47,34 @@ test('dashboard fits desktop and phone widths', async ({ page }, info) => {
     await page.screenshot({ path: info.outputPath(width + '.png') })
   }
 })
+
+test('annual data is dated, scoped by origin and independent of news', async ({ page }) => {
+  const lastSuccess = '2026-07-02T00:00:00Z'
+  await page.route('**/api/v1/refugees', (route) =>
+    route.fulfill({
+      json: {
+        lastSuccess,
+        checkedAt: '2026-07-03T00:00:00Z',
+        observations: [
+          { country: 'SD', year: 2023, refugees: 10 },
+          { country: 'SD', year: 2025, refugees: 4123 },
+          { country: 'UA', year: 2025, refugees: 5310 },
+        ],
+      },
+    }),
+  )
+  await page.goto('/')
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.getByRole('button', { name: 'Open Sudan Civil War' }).click()
+  const panel = page.getByRole('region', { name: 'Refugees by origin' })
+  await expect(panel).toContainText('4,123 in 2025')
+  await expect(panel).toContainText('10 in 2023')
+  await expect(panel).not.toContainText('5,310')
+  await expect(panel).toContainText('Refresh failed')
+  expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+  await page.keyboard.press('Escape')
+  await page.route('**/api/v1/refugees', (route) => route.abort())
+  await page.getByRole('button', { name: 'Open Sudan Civil War' }).click()
+  await expect(panel).toContainText('Annual figures unavailable')
+  await expect(page.getByText('Related coverage', { exact: false })).toBeVisible()
+})

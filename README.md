@@ -56,6 +56,11 @@ Set `CHROMIUM_PATH` to a compatible installed browser executable to skip the bro
 | --- | --- |
 | `/actuator/health` | API availability, number of cases, successful feeds and reports |
 | `/api/v1/snapshot` | Catalog, reports, last check and success timestamps, feed counts and an ETag |
+| `/api/v1/refugees` | Two latest available annual UNHCR observations per origin, with separate refresh timestamps |
+
+Case details load [UNHCR refugee statistics via World Bank](https://data.worldbank.org/indicator/SM.POP.RHCR.EO) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Figures cover all causes for each country or territory of origin. Each observation shows its own year. The service checks daily and retries hourly on failure, retaining the previous successful response. Missing observations stay unavailable. Setting `RSS_ENABLED=false` disables both external collections.
+
+While visible, the dashboard requests a new news snapshot every five minutes after startup. The reload button requests the cached snapshot without forcing new publisher requests.
 
 The first response can arrive before the initial feed refresh. The API reads eight public RSS feeds from four publishers every 15 minutes by default. A feed is reachable when the fetch and parsing succeed, even if no headlines match. Set `PORT` for the HTTP port, `RSS_ENABLED` for feed collection and `CONFLICTVIEW_FEEDS_INTERVAL` for the ISO 8601 refresh interval.
 

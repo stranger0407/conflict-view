@@ -1,3 +1,4 @@
+import { RefugeeContext } from './RefugeeContext'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Bookmark, ChevronDown, X } from 'lucide-react'
 import { date, label, levels, reportsFor, type Conflict, type Report } from './model'
@@ -99,6 +100,7 @@ export function Details({
           Reference profile from {date(asOf)}. Locations are approximate. Status and severity are from
           the original catalog.
         </p>
+        <RefugeeContext countries={item.countries} />
         <h3>
           Related coverage <span>{reports.length}</span>
         </h3>
