@@ -1,269 +1,66 @@
 # ConflictView
 
-**Live global conflict tracking and news aggregation platform for researchers, journalists, and news followers.**
+A React and Spring Boot dashboard for exploring a reference map of conflicts alongside recent news coverage. Select a map marker or keyboard-accessible index entry to open a case. Search by region, name or country code, save cases on this device, filter the briefing by publisher and compare coverage in Analytics.
 
-A full-stack web application that tracks active conflicts worldwide on an interactive map, aggregates news from multiple sources, and provides per-source reliability scoring, sentiment analysis, timeline views, and analytics dashboards.
+[Architecture and design decisions](ARCHITECTURE.md)
 
----
+## Run locally
 
-## Features
+Requires JDK 21, Maven 3.9 and Node.js 22.14+ or 24 with npm. Run these commands from the repository root.
 
-- **Interactive world map** (Mapbox GL, dark globe projection) with pulsing severity markers
-- **Conflict detail dashboards** — news feed, event timeline, source charts, analytics
-- **Multi-source news aggregation** — GDELT, NewsAPI, BBC/Reuters/Al Jazeera/AP RSS feeds
-- **Source reliability scoring** — curated scores (Reuters=92, BBC=88, unknown=40) with color-coded badges
-- **Sentiment analysis** — keyword-based classification per article
-- **Live WebSocket updates** — new articles pushed to subscribers in real time
-- **Search & filter** — by region, severity, conflict type, status
-- **18 pre-seeded real conflicts** — data available immediately on first run
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | Angular 17, Mapbox GL JS, Angular Material, ngx-charts |
-| Backend | Spring Boot 3.2, Java 21, Maven |
-| Database | PostgreSQL |
-| Cache | Caffeine (in-memory) |
-| Real-time | WebSocket (STOMP over SockJS) |
-| Deployment | Railway |
-
----
-
-## Prerequisites
-
-- Java 21 JDK
-- Node.js 20+ and npm
-- PostgreSQL 15+
-- Maven 3.9+
-- Mapbox account (free token)
-- NewsAPI key (free at newsapi.org — 100 req/day)
-
----
-
-## Local Development Setup
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_ORG/conflict-view.git
-cd conflict-view
-```
-
-### 2. Set up PostgreSQL
-
-```sql
-CREATE DATABASE conflictview;
-CREATE USER conflictview_user WITH PASSWORD 'your_password';
-GRANT ALL PRIVILEGES ON DATABASE conflictview TO conflictview_user;
-```
-
-### 3. Configure the backend
-
-Edit `conflict-view-backend/src/main/resources/application.yml` and update:
-
-```yaml
-spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5432/conflictview
-    username: conflictview_user
-    password: your_password
-
-app:
-  news-api:
-    key: YOUR_NEWSAPI_KEY        # from newsapi.org
-  cors:
-    allowed-origins: http://localhost:4200
-```
-
-### 4. Start the backend
-
-```bash
-cd conflict-view-backend
-mvn spring-boot:run
-```
-
-The backend starts at `http://localhost:8080`.
-- Swagger UI: `http://localhost:8080/swagger-ui.html`
-- Health check: `http://localhost:8080/actuator/health`
-
-Flyway will automatically run all migrations and seed 18 conflicts + 35 news sources.
-
-### 5. Configure the frontend
-
-Edit `conflict-view-frontend/src/environments/environment.ts`:
-
-```typescript
-export const environment = {
-  production: false,
-  apiUrl: 'http://localhost:8080/api',
-  wsUrl: 'http://localhost:8080/ws',
-  mapboxToken: 'pk.eyJ1...'   // ← your Mapbox public token
-};
-```
-
-### 6. Start the frontend
-
-```bash
+```sh
 cd conflict-view-frontend
-npm install
-npm start
+npm ci
+npm run build
+cd ..
+mvn -B -ntp -f conflict-view-backend/pom.xml clean verify -Pbundle
+java -jar conflict-view-backend/target/conflictview.jar --server.address=127.0.0.1 --server.port=8091
 ```
 
-App runs at `http://localhost:4200`.
+Open [ConflictView](http://127.0.0.1:8091/). The bundle profile includes the already-built web assets in the executable JAR. Stop the process before rebuilding the same file on Windows. Run the JAR with `--conflictview.feeds.enabled=false` for reference-only mode. No API keys, PostgreSQL service, map tile account or Docker installation are required.
 
----
+## Develop with automatic frontend refresh
 
-## Project Structure
+Run the following in separate terminals at the repository root.
 
-```
-conflict-view/
-├── conflict-view-backend/           Spring Boot 3 / Java 21
-│   ├── src/main/java/com/conflictview/
-│   │   ├── config/                  CORS, WebSocket, Cache, RestTemplate
-│   │   ├── model/                   JPA entities + enums
-│   │   ├── repository/              Spring Data JPA repositories
-│   │   ├── dto/                     API response objects
-│   │   ├── service/                 Business logic + data fetchers
-│   │   │   ├── GdeltService         GDELT API integration
-│   │   │   ├── NewsApiService       NewsAPI.org integration
-│   │   │   ├── RssFeedService       RSS feed parser (Rome)
-│   │   │   ├── ReliabilityService   Source trust scoring
-│   │   │   └── SentimentService     Keyword-based sentiment
-│   │   ├── scheduler/               @Scheduled news refresh (every 15min)
-│   │   ├── controller/              REST API endpoints
-│   │   └── websocket/               STOMP publisher
-│   └── src/main/resources/
-│       └── db/migration/
-│           ├── V1__init_schema.sql  Database schema
-│           ├── V2__seed_news_sources.sql  35 sources with reliability scores
-│           └── V3__seed_conflicts.sql     18 real active conflicts
-│
-└── conflict-view-frontend/          Angular 17
-    └── src/app/
-        ├── core/                    Models, services, interceptors
-        ├── layout/                  Header navigation
-        ├── shared/                  reliability-badge, severity-badge, news-card, sentiment-indicator
-        └── features/
-            ├── map/                 Full-screen Mapbox globe map
-            ├── dashboard/           Global stats, charts, latest news
-            ├── conflict-detail/     Per-conflict news feed, timeline, analytics
-            └── search/              Search & filter conflicts
+```sh
+mvn -f conflict-view-backend/pom.xml spring-boot:run "-Dspring-boot.run.arguments=--server.address=127.0.0.1 --server.port=8091"
 ```
 
----
-
-## API Reference
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/conflicts` | All active conflicts (map data) |
-| GET | `/api/conflicts/{id}` | Full conflict detail |
-| GET | `/api/conflicts/{id}/news` | Paginated news `?page=0&size=20&sentiment=&source=` |
-| GET | `/api/conflicts/{id}/events` | Timeline events |
-| GET | `/api/conflicts/{id}/stats` | Chart and statistics data |
-| GET | `/api/conflicts/search` | Search `?q=&region=&severity=&type=&status=` |
-| GET | `/api/dashboard/stats` | Global dashboard statistics |
-| GET | `/api/sources` | All news sources with reliability scores |
-
-WebSocket topics:
-- `SUBSCRIBE /topic/conflicts/updates` — conflict severity/status changes
-- `SUBSCRIBE /topic/news/{conflictId}` — new articles for a conflict
-
----
-
-## Railway Deployment
-
-### Step 1 — Create a Railway project
-
-1. Go to [railway.app](https://railway.app) and create a new project
-2. Add a **PostgreSQL** plugin — Railway auto-provides `DATABASE_URL`
-
-### Step 2 — Deploy the backend
-
-1. Add a new service → "Deploy from GitHub repo" → select `conflict-view-backend/`
-2. Set environment variables in Railway dashboard:
-
-```
-NEWS_API_KEY=your_key
-CORS_ALLOWED_ORIGINS=https://your-frontend.railway.app
-GDELT_ENABLED=true
-RSS_ENABLED=true
-NEWS_API_ENABLED=true
+```sh
+cd conflict-view-frontend
+npm ci
+npm run dev -- --host 127.0.0.1
 ```
 
-3. Railway uses `nixpacks.toml` — it will build the Maven JAR and start it.
+Open [the development server](http://127.0.0.1:5180/). Vite proxies `/api` to port 8091. Keep the repository layout intact because Vite reads the shared catalog from the backend at build time. If the frontend and API are hosted separately, use a same-origin reverse proxy for `/api`. The historical Render blueprint includes old database resources and is not required for this build.
 
-### Step 3 — Deploy the frontend
+## Verify
 
-1. Add another service → select `conflict-view-frontend/`
-2. **Update** `src/environments/environment.prod.ts` before deploying:
+Run `mvn -f conflict-view-backend/pom.xml clean verify` for isolated Java tests. The integration suite uses no database or public feeds. From the frontend folder run the following commands.
 
-```typescript
-export const environment = {
-  production: true,
-  apiUrl: 'https://YOUR_BACKEND_SERVICE.railway.app/api',
-  wsUrl: 'https://YOUR_BACKEND_SERVICE.railway.app/ws',
-  mapboxToken: 'pk.eyJ1...'
-};
+```sh
+npm run format:check
+npm run lint
+npm test
+npm run build
+npx playwright install chromium
+npm run test:browser
 ```
 
-3. No additional environment variables needed — Mapbox token is baked into the build.
+Set `CHROMIUM_PATH` to a compatible installed browser executable to skip the browser download. Playwright starts Vite when needed. The development frontend still works in reference mode when the API is offline.
 
-### Step 4 — Verify
+## API and data
 
-- Backend health: `https://your-backend.railway.app/actuator/health`
-- Swagger docs: `https://your-backend.railway.app/swagger-ui.html`
-- Frontend: `https://your-frontend.railway.app`
+| GET endpoint | Response |
+| --- | --- |
+| `/actuator/health` | API availability, number of cases, successful feeds and reports |
+| `/api/v1/snapshot` | Catalog, reports, last check and success timestamps, feed counts and an ETag |
 
----
+The first response can arrive before the initial feed refresh. The API reads eight public RSS feeds from four publishers every 15 minutes by default. A feed is reachable when the fetch and parsing succeed, even if no headlines match. Set `PORT` for the HTTP port, `RSS_ENABLED` for feed collection and `CONFLICTVIEW_FEEDS_INTERVAL` for the ISO 8601 refresh interval.
 
-## Extending the Platform
+The 24 profiles, historical status, start dates and severity tiers are derived from the original ConflictView SQL catalog. They have not been independently verified or updated to the present day. Map markers represent broad locations, not incident coordinates. Reports are matched by headline terms, so some matches may be incomplete or irrelevant. Open original publisher links for context. Headlines expire after seven days and the in-memory cache holds at most 400 items. Restarting the API rebuilds the feed from available sources. Bookmarks stay in this browser.
 
-### Adding a new conflict
+The former Angular UI, database-backed archive, unverified casualty totals, heuristic sentiment and trust scores, external intelligence integrations and STOMP endpoints are not part of this implementation. The SQL migrations remain available as historical reference. The new backend never executes them or changes an existing database.
 
-Run raw SQL or add to `V3__seed_conflicts.sql`:
-
-```sql
-INSERT INTO conflicts (name, region, country_codes, latitude, longitude, severity, conflict_type, status, start_date, summary, involved_parties)
-VALUES ('New Conflict Name', 'Region', 'XX', 12.3, 45.6, 'HIGH', 'CIVIL_UNREST', 'ACTIVE', '2024-01-01', 'Summary...', 'Party A, Party B');
-```
-
-### Adding a new news source
-
-```sql
-INSERT INTO news_sources (domain, name, reliability_score, bias_rating, category, country)
-VALUES ('example.com', 'Example News', 75, 'Center', 'MAINSTREAM', 'United States');
-```
-
-### Adjusting reliability scores
-
-Edit `V2__seed_news_sources.sql` or update directly in the `news_sources` table. Scores range 0–100:
-- **80–100**: High reliability (green badge)
-- **60–79**: Medium reliability (yellow badge)
-- **0–59**: Low reliability (red badge)
-
----
-
-## Environment Variables Reference
-
-### Backend
-
-| Variable | Default | Description |
-|---|---|---|
-| `DATABASE_URL` | `jdbc:postgresql://localhost:5432/conflictview` | PostgreSQL connection URL |
-| `DATABASE_USERNAME` | `postgres` | DB username |
-| `DATABASE_PASSWORD` | `postgres` | DB password |
-| `NEWS_API_KEY` | _(empty)_ | newsapi.org API key |
-| `CORS_ALLOWED_ORIGINS` | `http://localhost:4200` | Allowed CORS origins |
-| `GDELT_ENABLED` | `true` | Enable GDELT sync |
-| `RSS_ENABLED` | `true` | Enable RSS feed fetching |
-| `NEWS_API_ENABLED` | `true` | Enable NewsAPI fetching |
-
----
-
-## License
-
-MIT
+World geometry comes from Natural Earth via [world-atlas](https://github.com/topojson/world-atlas). See [its license](conflict-view-frontend/public/world-atlas-license.txt).

@@ -1,14 +1,15 @@
-# IDE
-.idea/
+node_modules/
+dist/
+target/
+.build-check/
+.vercel/
+*.local
+.env*
+!.env.example
+*.log
 .vscode/
-*.iml
-*.iws
-*.ipr
-
-# OS
+.idea/
 .DS_Store
-Thumbs.db
-desktop.ini
-
-# Temp files
 tmpclaude-*-cwd
+test-results/
+playwright-report/

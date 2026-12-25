@@ -1,0 +1,34 @@
+package com.conflictview;
+
+import java.time.Duration;
+import java.util.Map;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+class SnapshotController {
+    private final Monitor monitor;
+
+    SnapshotController(Monitor monitor) {
+        this.monitor = monitor;
+    }
+
+    @GetMapping("/api/v1/snapshot")
+    ResponseEntity<Monitor.Snapshot> getSnapshot() {
+        var snapshot = monitor.snapshot();
+        var revision = snapshot.catalog().asOf() + "-" +
+                (snapshot.checkedAt() == null ? "initial" : snapshot.checkedAt().toEpochMilli());
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.maxAge(Duration.ofSeconds(10)).mustRevalidate())
+                .eTag("W/\"" + revision + "\"").body(snapshot);
+    }
+
+    @GetMapping("/actuator/health")
+    Map<String, Object> health() {
+        var snapshot = monitor.snapshot();
+        return Map.of("status", "UP", "cases", snapshot.catalog().cases().size(),
+                "feedsOnline", snapshot.feedsOnline(), "reports", snapshot.reports().size());
+    }
+}

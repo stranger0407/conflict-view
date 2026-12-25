@@ -1,7 +1,6 @@
 node_modules/
 dist/
-.angular/
-*.env
-.env.local
-*.log
-tmpclaude-*-cwd
+test-results/
+playwright-report/
+*.local
+.env*

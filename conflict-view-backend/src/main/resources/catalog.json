@@ -1,0 +1,522 @@
+{
+  "asOf": "2026-06-09",
+  "cases": [
+    {
+      "id": "ukraine",
+      "name": "Russia-Ukraine War",
+      "region": "Europe",
+      "countries": [
+        "RU",
+        "UA"
+      ],
+      "lat": 49.0,
+      "lng": 32.0,
+      "severity": "CRITICAL",
+      "kind": "WAR",
+      "status": "ACTIVE",
+      "start": "2022-02-24",
+      "summary": "Full-scale Russian invasion of Ukraine launched in February 2022 following years of escalating tensions. The conflict involves large-scale ground, air, and naval operations across eastern and southern Ukraine.",
+      "terms": [
+        "ukraine",
+        "ukrainian",
+        "kyiv",
+        "donbas",
+        "donetsk",
+        "kharkiv",
+        "zelensky"
+      ]
+    },
+    {
+      "id": "gaza",
+      "name": "Israel-Gaza Conflict",
+      "region": "Middle East",
+      "countries": [
+        "IL",
+        "PS"
+      ],
+      "lat": 31.5,
+      "lng": 34.5,
+      "severity": "CRITICAL",
+      "kind": "WAR",
+      "status": "ACTIVE",
+      "start": "2023-10-07",
+      "summary": "Major escalation following Hamas attacks on Israel on October 7, 2023, resulting in ongoing Israeli military operations in Gaza. Significant humanitarian crisis with high civilian casualties.",
+      "terms": [
+        "gaza",
+        "hamas",
+        "palestinian",
+        "west bank",
+        "rafah"
+      ]
+    },
+    {
+      "id": "syria",
+      "name": "Syrian Civil War",
+      "region": "Middle East",
+      "countries": [
+        "SY"
+      ],
+      "lat": 34.8,
+      "lng": 39.0,
+      "severity": "HIGH",
+      "kind": "CIVIL_UNREST",
+      "status": "ACTIVE",
+      "start": "2011-03-15",
+      "summary": "Ongoing multi-sided conflict involving government forces, various rebel factions, Kurdish groups, and foreign powers. Large humanitarian crisis with millions displaced.",
+      "terms": [
+        "syria",
+        "syrian",
+        "damascus",
+        "aleppo"
+      ]
+    },
+    {
+      "id": "yemen",
+      "name": "Yemen Civil War",
+      "region": "Middle East",
+      "countries": [
+        "YE"
+      ],
+      "lat": 15.5,
+      "lng": 48.0,
+      "severity": "HIGH",
+      "kind": "CIVIL_UNREST",
+      "status": "ACTIVE",
+      "start": "2014-09-21",
+      "summary": "Complex civil war between the internationally recognized government (backed by Saudi-led coalition) and Houthi forces. One of the world's worst humanitarian crises.",
+      "terms": [
+        "yemen",
+        "yemeni",
+        "sanaa"
+      ]
+    },
+    {
+      "id": "iraq",
+      "name": "Iraq Instability",
+      "region": "Middle East",
+      "countries": [
+        "IQ"
+      ],
+      "lat": 33.0,
+      "lng": 44.0,
+      "severity": "MEDIUM",
+      "kind": "TERRORISM",
+      "status": "ACTIVE",
+      "start": "2013-01-01",
+      "summary": "Ongoing security challenges including ISIS remnants, militia activities, and political instability following years of conflict. Periodic attacks and tensions.",
+      "terms": [
+        "iraq",
+        "iraqi",
+        "baghdad"
+      ]
+    },
+    {
+      "id": "sudan",
+      "name": "Sudan Civil War",
+      "region": "Africa",
+      "countries": [
+        "SD"
+      ],
+      "lat": 15.5,
+      "lng": 32.5,
+      "severity": "CRITICAL",
+      "kind": "CIVIL_UNREST",
+      "status": "ACTIVE",
+      "start": "2023-04-15",
+      "summary": "Conflict between the Sudanese Armed Forces and the Rapid Support Forces (RSF) that erupted in April 2023. One of the world's fastest-growing humanitarian crises.",
+      "terms": [
+        "sudan",
+        "sudanese",
+        "darfur",
+        "khartoum",
+        "el fasher"
+      ]
+    },
+    {
+      "id": "dr-congo",
+      "name": "DRC Eastern Conflict",
+      "region": "Africa",
+      "countries": [
+        "CD"
+      ],
+      "lat": -1.5,
+      "lng": 29.0,
+      "severity": "HIGH",
+      "kind": "CIVIL_UNREST",
+      "status": "ACTIVE",
+      "start": "1996-01-01",
+      "summary": "Long-running conflict in eastern Democratic Republic of Congo involving dozens of armed groups. Recent escalation with M23 rebel advances backed by Rwanda.",
+      "terms": [
+        "congo",
+        "congolese",
+        "drc",
+        "m23",
+        "goma",
+        "kivu"
+      ]
+    },
+    {
+      "id": "ethiopia",
+      "name": "Ethiopia Tigray/Amhara",
+      "region": "Africa",
+      "countries": [
+        "ET"
+      ],
+      "lat": 10.0,
+      "lng": 38.5,
+      "severity": "HIGH",
+      "kind": "CIVIL_UNREST",
+      "status": "MONITORING",
+      "start": "2020-11-03",
+      "summary": "Conflict following the Tigray War (2020-2022) with ongoing instability. Peace deal signed in November 2022 but tensions and ethnic violence persist in Amhara and other regions.",
+      "terms": [
+        "ethiopia",
+        "ethiopian",
+        "tigray",
+        "amhara"
+      ]
+    },
+    {
+      "id": "somalia",
+      "name": "Somalia Al-Shabaab Insurgency",
+      "region": "Africa",
+      "countries": [
+        "SO"
+      ],
+      "lat": 6.0,
+      "lng": 46.0,
+      "severity": "HIGH",
+      "kind": "TERRORISM",
+      "status": "ACTIVE",
+      "start": "2006-01-01",
+      "summary": "Al-Shabaab insurgency against the Somali Federal Government with regular attacks, assassinations, and territorial control in rural areas. Ongoing AMISOM/ATMIS support.",
+      "terms": [
+        "somalia",
+        "somali",
+        "al-shabaab",
+        "mogadishu"
+      ]
+    },
+    {
+      "id": "sahel",
+      "name": "Sahel Jihadist Insurgency",
+      "region": "Africa",
+      "countries": [
+        "ML",
+        "BF",
+        "NE"
+      ],
+      "lat": 15.0,
+      "lng": -2.0,
+      "severity": "HIGH",
+      "kind": "TERRORISM",
+      "status": "ACTIVE",
+      "start": "2012-01-01",
+      "summary": "Jihadist insurgency spreading across Mali, Burkina Faso, and Niger. Involves JNIM and ISIS-Sahel. Military coups in all three countries have complicated regional response.",
+      "terms": [
+        "sahel",
+        "burkina faso",
+        "mali",
+        "niger"
+      ]
+    },
+    {
+      "id": "mozambique",
+      "name": "Mozambique Insurgency (Cabo Delgado)",
+      "region": "Africa",
+      "countries": [
+        "MZ"
+      ],
+      "lat": -12.0,
+      "lng": 40.0,
+      "severity": "HIGH",
+      "kind": "TERRORISM",
+      "status": "ACTIVE",
+      "start": "2017-10-05",
+      "summary": "Islamist insurgency in northern Mozambique's Cabo Delgado province, linked to ISIS. Significant displacement and humanitarian impact near major LNG projects.",
+      "terms": [
+        "mozambique",
+        "cabo delgado"
+      ]
+    },
+    {
+      "id": "myanmar",
+      "name": "Myanmar Civil War",
+      "region": "Asia",
+      "countries": [
+        "MM"
+      ],
+      "lat": 19.0,
+      "lng": 96.0,
+      "severity": "HIGH",
+      "kind": "CIVIL_UNREST",
+      "status": "ACTIVE",
+      "start": "2021-02-01",
+      "summary": "Armed conflict following the February 2021 military coup. Growing People's Defence Force resistance allied with ethnic armed organizations. Significant territory under rebel control.",
+      "terms": [
+        "myanmar",
+        "burma",
+        "rohingya",
+        "rakhine"
+      ]
+    },
+    {
+      "id": "afghanistan",
+      "name": "Afghanistan Taliban Rule",
+      "region": "Asia",
+      "countries": [
+        "AF"
+      ],
+      "lat": 33.0,
+      "lng": 65.0,
+      "severity": "HIGH",
+      "kind": "POLITICAL",
+      "status": "ACTIVE",
+      "start": "2021-08-15",
+      "summary": "Taliban governance following US withdrawal in 2021. Ongoing ISIS-K attacks, economic collapse, severe restrictions on women, and intermittent operations against remnant resistance.",
+      "terms": [
+        "afghanistan",
+        "afghan",
+        "taliban",
+        "kabul"
+      ]
+    },
+    {
+      "id": "pakistan",
+      "name": "Pakistan TTP Insurgency",
+      "region": "Asia",
+      "countries": [
+        "PK"
+      ],
+      "lat": 33.5,
+      "lng": 70.5,
+      "severity": "MEDIUM",
+      "kind": "TERRORISM",
+      "status": "ACTIVE",
+      "start": "2007-12-14",
+      "summary": "Tehrik-i-Taliban Pakistan (TTP) insurgency with increased attacks following Taliban control of Afghanistan. Cross-border tensions with Afghanistan.",
+      "terms": [
+        "pakistani taliban",
+        "tehrik-i-taliban",
+        "khyber pakhtunkhwa",
+        "ttp"
+      ]
+    },
+    {
+      "id": "haiti",
+      "name": "Haiti Political Violence",
+      "region": "Americas",
+      "countries": [
+        "HT"
+      ],
+      "lat": 19.0,
+      "lng": -72.5,
+      "severity": "HIGH",
+      "kind": "CIVIL_UNREST",
+      "status": "ACTIVE",
+      "start": "2021-07-07",
+      "summary": "Severe gang violence and political instability following the assassination of President Moïse. Gang coalitions control large parts of Port-au-Prince causing a humanitarian crisis.",
+      "terms": [
+        "haiti",
+        "haitian",
+        "port-au-prince"
+      ]
+    },
+    {
+      "id": "mexico",
+      "name": "Mexico Cartel Violence",
+      "region": "Americas",
+      "countries": [
+        "MX"
+      ],
+      "lat": 23.0,
+      "lng": -102.0,
+      "severity": "HIGH",
+      "kind": "TERRORISM",
+      "status": "ACTIVE",
+      "start": "2006-12-11",
+      "summary": "Ongoing cartel conflicts causing high levels of homicide across multiple states. Major cartels including CJNG and Sinaloa fight for territorial control and trafficking routes.",
+      "terms": [
+        "mexican cartel",
+        "sinaloa",
+        "jalisco",
+        "mexico cartel"
+      ]
+    },
+    {
+      "id": "kashmir",
+      "name": "India-Pakistan Kashmir",
+      "region": "Asia",
+      "countries": [
+        "IN",
+        "PK"
+      ],
+      "lat": 34.3,
+      "lng": 74.3,
+      "severity": "MEDIUM",
+      "kind": "BORDER_DISPUTE",
+      "status": "MONITORING",
+      "start": "1947-08-14",
+      "summary": "Long-standing territorial dispute over Kashmir between India and Pakistan, both nuclear-armed states. Periodic militant attacks, cross-border firing, and diplomatic tensions.",
+      "terms": [
+        "kashmir",
+        "pahalgam",
+        "line of control"
+      ]
+    },
+    {
+      "id": "taiwan",
+      "name": "China-Taiwan Tensions",
+      "region": "Asia",
+      "countries": [
+        "CN",
+        "TW"
+      ],
+      "lat": 23.7,
+      "lng": 120.9,
+      "severity": "MEDIUM",
+      "kind": "POLITICAL",
+      "status": "MONITORING",
+      "start": "1949-12-07",
+      "summary": "Escalating military tensions across the Taiwan Strait with increased PLA military exercises and incursions into Taiwan's Air Defense Identification Zone.",
+      "terms": [
+        "taiwan",
+        "taiwanese",
+        "taipei"
+      ]
+    },
+    {
+      "id": "iran",
+      "name": "Iran-Israel-US Confrontation",
+      "region": "Middle East",
+      "countries": [
+        "IR",
+        "IL",
+        "US"
+      ],
+      "lat": 32.4,
+      "lng": 53.7,
+      "severity": "CRITICAL",
+      "kind": "WAR",
+      "status": "ACTIVE",
+      "start": "2024-04-01",
+      "summary": "Direct military confrontation between Iran, Israel, and the United States. Escalated from proxy conflicts through Iranian missile attacks on Israel and US-Israeli strikes on Iranian nuclear and military facilities in 2025-2026.",
+      "terms": [
+        "iran",
+        "iranian",
+        "tehran",
+        "strait of hormuz"
+      ]
+    },
+    {
+      "id": "lebanon",
+      "name": "Lebanon-Hezbollah Conflict",
+      "region": "Middle East",
+      "countries": [
+        "LB",
+        "IL"
+      ],
+      "lat": 33.9,
+      "lng": 35.5,
+      "severity": "HIGH",
+      "kind": "WAR",
+      "status": "ACTIVE",
+      "start": "2023-10-08",
+      "summary": "Escalation along the Israel-Lebanon border following the Israel-Gaza war. Involves Israeli strikes on Hezbollah targets in Lebanon and Hezbollah rocket attacks on northern Israel. Pager explosions and senior leader assassinations in 2024.",
+      "terms": [
+        "lebanon",
+        "lebanese",
+        "hezbollah",
+        "beirut"
+      ]
+    },
+    {
+      "id": "red-sea",
+      "name": "Red Sea/Houthi Maritime Attacks",
+      "region": "Middle East",
+      "countries": [
+        "YE"
+      ],
+      "lat": 13.0,
+      "lng": 42.5,
+      "severity": "HIGH",
+      "kind": "TERRORISM",
+      "status": "ACTIVE",
+      "start": "2023-11-19",
+      "summary": "Houthi attacks on commercial shipping in the Red Sea and Gulf of Aden. US and UK military operations against Houthi positions in Yemen in response. Major disruption to global trade.",
+      "terms": [
+        "red sea",
+        "houthi",
+        "houthis",
+        "bab el-mandeb"
+      ]
+    },
+    {
+      "id": "west-africa",
+      "name": "West Africa Coups & Instability",
+      "region": "Africa",
+      "countries": [
+        "GN",
+        "TD",
+        "GA",
+        "NE"
+      ],
+      "lat": 9.0,
+      "lng": 2.0,
+      "severity": "HIGH",
+      "kind": "COUP",
+      "status": "ACTIVE",
+      "start": "2020-09-05",
+      "summary": "Series of military coups across West Africa (Guinea, Mali, Burkina Faso, Niger, Gabon, Chad). Departure of French forces, growing Russian/Wagner influence, democratic backsliding.",
+      "terms": [
+        "ecowas",
+        "guinea coup",
+        "chad coup",
+        "gabon coup",
+        "niger coup"
+      ]
+    },
+    {
+      "id": "south-china-sea",
+      "name": "Philippines-China South China Sea",
+      "region": "Asia",
+      "countries": [
+        "PH",
+        "CN"
+      ],
+      "lat": 11.0,
+      "lng": 117.0,
+      "severity": "MEDIUM",
+      "kind": "BORDER_DISPUTE",
+      "status": "ACTIVE",
+      "start": "2012-04-10",
+      "summary": "Escalating confrontations between Philippine and Chinese vessels in the South China Sea, particularly around Second Thomas Shoal and Scarborough Shoal. Water cannon incidents and collisions.",
+      "terms": [
+        "south china sea",
+        "scarborough shoal",
+        "second thomas shoal"
+      ]
+    },
+    {
+      "id": "colombia",
+      "name": "Colombia Armed Groups",
+      "region": "Americas",
+      "countries": [
+        "CO"
+      ],
+      "lat": 4.6,
+      "lng": -74.1,
+      "severity": "MEDIUM",
+      "kind": "CIVIL_UNREST",
+      "status": "ACTIVE",
+      "start": "1964-05-27",
+      "summary": "Ongoing violence involving ELN, FARC dissidents, and criminal organizations despite 2016 peace deal. Total Peace policy negotiations ongoing with mixed results.",
+      "terms": [
+        "colombia",
+        "colombian",
+        "farc",
+        "eln"
+      ]
+    }
+  ]
+}

@@ -1,12 +1,12 @@
-FROM eclipse-temurin:21-jdk AS build
-WORKDIR /app
+FROM maven:3.9-eclipse-temurin-21 AS builder
+WORKDIR /build
 COPY pom.xml .
 COPY src ./src
-RUN apt-get update && apt-get install -y maven && \
-    mvn clean package -DskipTests
+RUN mvn -B -ntp verify
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=build /app/target/conflict-view-backend-1.0.0.jar app.jar
+COPY --from=builder /build/target/conflictview.jar app.jar
+USER 10001:10001
 EXPOSE 8080
-ENTRYPOINT ["java", "-Dspring.profiles.active=prod", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=60", "-XX:+ExitOnOutOfMemoryError", "-jar", "app.jar"]

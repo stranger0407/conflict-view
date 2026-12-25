@@ -1,0 +1,49 @@
+import { test, expect } from '@playwright/test'
+
+test('case detail, saved filter and refresh survive navigation', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('Search conflicts').fill('Sudan')
+  await page.getByRole('button', { name: 'Open Sudan Civil War' }).click()
+  await expect(page.getByRole('dialog')).toContainText('Sudan Civil War')
+  await page.getByRole('button', { name: 'Save case' }).click()
+  await page.keyboard.press('Escape')
+  await page.reload()
+  await page.getByRole('button', { name: 'Show saved only' }).click()
+  await expect(page.locator('.entry')).toHaveCount(1)
+  await page.getByLabel('Region', { exact: true }).selectOption('Europe')
+  await expect(page.getByText('No saved conflicts match.', { exact: false })).toBeVisible()
+  await page.getByText('Clear filters').click()
+  await expect(page.locator('.entry')).toHaveCount(24)
+  await page.getByTitle('Zoom in').click()
+  await expect(page.locator('.viewport svg')).toHaveClass('zoomed')
+  await page.getByTitle('Reset map').click()
+  await page.getByRole('button', { name: 'Analytics' }).click()
+  await expect(page.getByText('Cases by region')).toBeVisible()
+  await page.getByRole('button', { name: 'Briefing', exact: true }).click()
+  await expect(page.getByText('Report timeline')).toBeVisible()
+})
+
+test('reference catalog remains available offline', async ({ page }) => {
+  await page.route('**/api/v1/snapshot', (route) => route.abort())
+  await page.goto('/')
+  await expect(page.getByText('Offline', { exact: true })).toBeVisible()
+  await expect(page.locator('.entry')).toHaveCount(24)
+  await expect(page.getByText('No matching headlines in this snapshot.')).toBeVisible()
+})
+
+test('dashboard fits desktop and phone widths', async ({ page }, info) => {
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [1440, 1120, 980, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 960 })
+    await expect(page.locator('.entry')).toHaveCount(24)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    const map = await page.locator('.viewport').boundingBox()
+    expect(map.y + map.height).toBeLessThan(960)
+    expect(map.height).toBeGreaterThan(125)
+    const bounds = await page.locator('.legend').boundingBox()
+    const zoom = await page.locator('.zoom').boundingBox()
+    expect(bounds.x + bounds.width).toBeLessThan(zoom.x)
+    await page.screenshot({ path: info.outputPath(width + '.png') })
+  }
+})
